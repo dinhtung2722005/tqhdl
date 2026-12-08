@@ -1,6 +1,8 @@
 # Kế hoạch dự án PT10 — Phân tích hành vi xem phim và gợi ý dựa trên luật kết hợp
 
-- Trạng thái: đã triển khai các bước kỹ thuật 2–12; có pipeline, dashboard và bộ tham khảo DOCX/PDF/slide. Còn thông tin nhóm, xác nhận học thuật, diễn tập và nộp chính thức.
+- Phạm vi hiện tại theo yêu cầu mới: **chỉ làm demo**, không triển khai thêm báo cáo, slide hoặc thông tin bìa/nhóm.
+- Trạng thái demo: dashboard, pipeline và dữ liệu đã sẵn sàng; mở bằng `run_demo.cmd` tại thư mục dự án.
+- Các yêu cầu báo cáo và bàn giao học phần bên dưới giữ làm tài liệu tham khảo; không thuộc phạm vi công việc hiện tại.
 - Thư mục dự án: `F:\tqhdl`.
 - Tài liệu căn cứ: `C:\Users\Dinh Tung 2255\Downloads\BaoCaoChuyenDe_004759_PhanTichTrucQuanHoaDuLieu.pdf`.
 - Phạm vi đối chiếu: mục 3 (trang 3–5), PT10 (trang 11), mục 5 (trang 12–13), mục 6–8 (trang 13–16).

@@ -1,8 +1,10 @@
 # CineScope — PT10: Phân tích hành vi xem phim và gợi ý bằng luật kết hợp
 
-Dự án MovieLens 1M theo CRISP-DM tại `F:\tqhdl`. Pipeline, thực nghiệm và dashboard đã triển khai; DOCX/PDF/slide là **bản tham khảo kỹ thuật có hỗ trợ AI**, cần nhóm kiểm chứng trước khi nộp. Xem `PLAN.md`, `reports/AI_USAGE.md` và `reports/HANDOVER.md`.
+Dự án MovieLens 1M tại `F:\tqhdl`. **Phạm vi hiện tại: chỉ làm demo.** Dashboard và dữ liệu thực nghiệm đã sẵn sàng. Các tài liệu báo cáo đã có được giữ để tham khảo; không cần điền bìa hoặc thông tin nhóm để dùng demo. Xem kịch bản thao tác tại `demo/README.md`.
 
 ## Chạy dashboard
+
+Nhấp đúp **`run_demo.cmd`**. Nếu dashboard đã chạy, trình duyệt sẽ mở lại phiên hiện có. Hoặc chạy bằng PowerShell:
 
 ```powershell
 Set-Location 'F:\tqhdl'

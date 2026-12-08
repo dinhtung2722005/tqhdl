@@ -1,6 +1,6 @@
 # Demo PT10
 
-Chạy từ `F:\tqhdl`:
+Phạm vi hiện tại chỉ gồm demo. Nhấp đúp `F:\tqhdl\run_demo.cmd` để mở; hoặc chạy từ `F:\tqhdl`:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app\dashboard.py
