@@ -1,8 +1,8 @@
 # Kế hoạch dự án PT10 — Phân tích hành vi xem phim và gợi ý dựa trên luật kết hợp
 
-- Phạm vi hiện tại theo yêu cầu mới: **chỉ làm demo**, không triển khai thêm báo cáo, slide hoặc thông tin bìa/nhóm.
+- Phạm vi hiện tại: **demo và báo cáo**, cập nhật theo yêu cầu viết báo cáo mới nhất. Thông tin lớp, nhóm và thành viên giữ trống khi chưa được cung cấp.
 - Trạng thái demo: dashboard, pipeline và dữ liệu đã sẵn sàng; mở bằng `run_demo.cmd` tại thư mục dự án.
-- Các yêu cầu báo cáo và bàn giao học phần bên dưới giữ làm tài liệu tham khảo; không thuộc phạm vi công việc hiện tại.
+- Báo cáo dùng kết quả thực nghiệm đã chốt; bổ sung nguyên lý mô hình, cách xếp hạng, diễn giải luật và phân tích lỗi. Thông tin phân công thực tế do nhóm hoàn thiện.
 - Thư mục dự án: `F:\tqhdl`.
 - Tài liệu căn cứ: `C:\Users\Dinh Tung 2255\Downloads\BaoCaoChuyenDe_004759_PhanTichTrucQuanHoaDuLieu.pdf`.
 - Phạm vi đối chiếu: mục 3 (trang 3–5), PT10 (trang 11), mục 5 (trang 12–13), mục 6–8 (trang 13–16).
@@ -35,7 +35,7 @@
 - So sánh K-means/phân cấp k=2…6; chọn K-means k=2, silhouette 0,1550 trên 4.807 người dùng đủ lịch sử. Đồ thị 109 nút/363 cạnh có hướng; PageRank tính trên mạng đầy đủ.
 - Gợi ý có luật giải thích, loại phim đã đánh giá và fallback. Recall@10 luật 0,05143 so với phổ biến 0,05187: tiêu chí vượt baseline chưa đạt; giữ nguyên kết quả test.
 - Dashboard localhost, 5 KPI, bộ lọc và 2 chế độ gợi ý; kiểm tra trình duyệt không có lỗi JavaScript. Demo đổi support/số cụm ghi riêng, không thay bộ kết quả chốt.
-- Có 18 biểu đồ chính, 2 notebook, báo cáo 8 chương (PDF 27 trang nội dung/36 trang tổng), DOCX có 3 mục lục/danh mục dạng field, 13 slide và 3 ảnh demo thật.
+- Có 18 biểu đồ chính, 2 notebook, báo cáo 8 chương (PDF 29 trang nội dung/38 trang tổng), DOCX có 3 mục lục/danh mục dạng field, 13 slide và 3 ảnh demo thật.
 - 17 kiểm tra thuật toán/rò rỉ/dashboard đạt; kiểm tra riêng nguồn, 1.000.209 dòng sau xử lý, số trang, tiếng Việt, thư viện và artifacts. Xem `reports/delivery_verification.json`.
 - `deliverables/PT10_DRAFT_review_bundle.zip` là gói xem xét cục bộ, chưa dùng tên nộp chính thức vì chưa có lớp/nhóm.
 - Đây là bản tham khảo có hỗ trợ AI, không xác nhận sinh viên đã tự thực hiện phần bắt buộc. Cần nhóm tự thực hiện/kiểm chứng và xác nhận theo mục 3.5; xem `reports/AI_USAGE.md` và `reports/HANDOVER.md`.

@@ -75,11 +75,13 @@ def add(chapter, title, paragraphs, table=None, images=None, code=None, kind='bo
 
 add(0, 'PHÂN TÍCH HÀNH VI XEM PHIM VÀ GỢI Ý DỰA TRÊN LUẬT KẾT HỢP', [
     'TRƯỜNG ĐẠI HỌC ĐIỆN LỰC — KHOA CÔNG NGHỆ THÔNG TIN',
-    'BÁO CÁO CHUYÊN ĐỀ — HỌC PHẦN 004759 — ĐỀ TÀI PT10',
+    'BÁO CÁO CHUYÊN ĐỀ — PHÂN TÍCH VÀ TRỰC QUAN HÓA DỮ LIỆU',
+    'HỌC PHẦN 004759 — ĐỀ TÀI PT10',
     f"Lớp: {info['class'] or '................................'}    Nhóm: {info['group'] or '................'}",
     'BẢN THAM KHẢO KỸ THUẬT CÓ HỖ TRỢ AI — nhóm kiểm chứng và hoàn thiện trước khi nộp.',
-    'Dữ liệu: MovieLens 1M (GroupLens). Ngày xây dựng bản kỹ thuật: 08/12/2026.',
-    'Thông tin thành viên, đóng góp, ngày thi và xác nhận học thuật chưa được cung cấp; không tự điền tên hoặc chữ ký.'
+    'Dữ liệu: MovieLens 1M (GroupLens). Bản báo cáo cập nhật ngày 08/12/2026.',
+    'Giảng viên hướng dẫn: ........................................................',
+    'Sinh viên thực hiện / MSSV: xem bảng phân công ở Phụ lục C.'
 ], kind='cover')
 add(0, 'TÓM TẮT DÀNH CHO NGƯỜI QUẢN LÝ', [
     f"Dự án khảo sát {eda['ratings']:,} đánh giá của {eda['users']:,} người dùng cho {eda['catalog_movies']:,} phim trong danh mục. Có {eda['unrated_catalog_movies']} phim chưa có đánh giá; chưa đánh giá không đồng nghĩa không thích.",
@@ -117,7 +119,7 @@ add(1, '1.2. Quy trình CRISP-DM và tiêu chí thành công', [
 
 dictionary = csv('data_dictionary')[['table', 'column', 'storage', 'measurement_scale']]
 add(2, 'Chương 2. Hiểu dữ liệu — nguồn và thang đo', [
-    'MovieLens 1M do GroupLens phát hành. Ba bảng ratings.dat, users.dat và movies.dat liên kết qua UserID/MovieID. Dữ liệu được ưu tiên tải từ nguồn; khi nguồn lỗi chứng chỉ, dùng bản sao cố định theo commit nhưng bắt buộc khớp SHA-256 bản ZIP gốc trong danh mục TensorFlow Datasets.',
+    'MovieLens 1M do GroupLens phát hành [3], [8]. Ba bảng ratings.dat, users.dat và movies.dat liên kết qua UserID/MovieID. Dữ liệu được ưu tiên tải từ nguồn; khi nguồn lỗi chứng chỉ, dùng bản sao cố định theo commit nhưng bắt buộc khớp SHA-256 bản ZIP gốc trong danh mục TensorFlow Datasets.',
     'Manifest giữ URL tải thực tế và hash từng tệp. Không đổi tên tuổi thành tuổi chính xác hoặc coi nghề nghiệp, ID và mã vùng là biến liên tục. Thể loại là đa nhãn; tách thể loại chỉ trong các góc nhìn phù hợp, không nhân bản bảng đánh giá chính.'
 ], table=dictionary.rename(columns={'table': 'Bảng', 'column': 'Thuộc tính', 'storage': 'Lưu trữ', 'measurement_scale': 'Thang đo'}))
 checks = csv('quality_checks')
@@ -167,14 +169,14 @@ add(3, '3.3. Chuẩn hóa điểm và thí nghiệm thiếu có kiểm soát', [
 add(3, '3.4. Ma trận thưa và giảm chiều SVD', [
     f"Ma trận train có kích thước {preparation['svd_matrix_shape'][0]}×{preparation['svd_matrix_shape'][1]}, gồm {preparation['svd_nonzero']:,} tương tác tích cực. Giá trị 1 biểu thị đã chấm từ 4 sao; ô 0 là chưa quan sát tương tác tích cực, không được diễn giải thành nhãn không thích.",
     f"TruncatedSVD được fit trên train với seed 42. {preparation['svd_max_components']} thành phần giữ {preparation['svd_explained_variance'] * 100:.2f}% phương sai. Các mức 8/16/32/64 là tổng tích lũy theo cùng một phép phân rã 64 chiều, không phải bốn lần tối ưu độc lập.",
-    'SVD phục vụ đánh giá giảm chiều và biểu diễn người dùng. Mô hình phân lớp hiện dùng đặc trưng lịch sử cùng metadata để giữ cách giải thích rõ; không tuyên bố SVD đã cải thiện phân lớp khi chưa thực nghiệm so sánh điều đó.'
+    'SVD phục vụ đánh giá giảm chiều và biểu diễn người dùng [5]. Mô hình phân lớp hiện dùng đặc trưng lịch sử cùng metadata để giữ cách giải thích rõ; không tuyên bố SVD đã cải thiện phân lớp khi chưa thực nghiệm so sánh điều đó.'
 ], images=[('reports/figures/08_svd_variance.png', 'Thông tin giữ lại khi giảm chiều ma trận thích trong train.')])
 
 levels = csv('apriori_levels')
 add(4, 'Chương 4. Khai phá luật — giao dịch và Apriori', [
     f"Tập giao dịch gồm {rule_selection['transactions']:,} người dùng có đánh giá trong train, kể cả {rule_selection['empty_baskets']} giỏ rỗng sau lọc. Mỗi giỏ là tập phim được chấm ≥4, không lặp mục. Mẫu số support luôn là toàn bộ người dùng train.",
     f"Để kiểm soát chi phí, giới hạn {rule_selection['retained_movies']} phim có nhiều lượt thích nhất trong train và độ dài tập mục {rule_selection['max_length']}. Giữ {rule_selection['retained_positive_interactions']:,}/{rule_selection['all_train_positive_interactions']:,} tương tác tích cực. Giới hạn này làm giảm khả năng gợi ý phim đuôi dài và phải nêu khi đánh giá.",
-    'Apriori dùng tính chất mọi tập con của tập phổ biến đều phổ biến để tỉa ứng viên. Danh sách người dùng của từng tập được lưu bằng bitset; phép giao và đếm bit là cách tính support, vẫn sinh và tỉa theo Apriori. Kết quả được đối chiếu thư viện trên cùng dữ liệu và mẫu số.'
+    'Apriori dùng tính chất mọi tập con của tập phổ biến đều phổ biến để tỉa ứng viên [4]. Danh sách người dùng của từng tập được lưu bằng bitset; phép giao và đếm bit là cách tính support, vẫn sinh và tỉa theo Apriori. Kết quả được đối chiếu thư viện trên cùng dữ liệu và mẫu số.'
 ], table=levels.rename(columns={'length': 'Độ dài', 'candidates': 'Ứng viên', 'frequent': 'Phổ biến', 'seconds': 'Thời gian (s)'}))
 add(4, '4.2. Khảo sát và chọn ngưỡng bằng validation', [
     f"Khảo sát support 0,04/0,06/0,08, confidence 0,45/0,60, lift tối thiểu 1,05. Chọn support={rule_selection['support']}, confidence={rule_selection['confidence']} bằng Recall@10 validation; nếu hòa, ưu tiên precision rồi ít luật hơn. Test chưa được đọc khi lựa chọn.",
@@ -188,9 +190,17 @@ add(4, '4.3. Độ đo chất lượng và độ phổ biến', [
 ], images=[('reports/figures/10_rule_quality.png', 'Support–confidence và lift của các luật đạt ngưỡng.')])
 rule_paragraphs = []
 for index, row in enumerate(five.itertuples(), 1):
-    rule_paragraphs.append(f"Luật {index}: {row.antecedent_titles} → {row.consequent_titles}. Có {row.joint_count} giỏ đồng xuất hiện; support={row.support:.3f}, confidence={row.confidence:.3f}, lift={row.lift:.3f}, Kulczynski={row.kulczynski:.3f}, IR={row.ir:.3f}. Đây là căn cứ có thể hiển thị để giải thích một đề xuất khi lịch sử người dùng khớp vế trái.")
-rule_paragraphs.append('Năm luật được chọn để trình bày có vế phải khác nhau, không phải danh sách “phim tốt nhất”. Khi áp dụng, loại mọi phim đã đánh giá, kể cả từng chấm thấp. Nhóm cần tự kiểm chứng ý nghĩa nghiệp vụ và viết lại diễn giải theo quy định học phần.')
+    rule_paragraphs.append(f"Luật {index}: {row.antecedent_titles} → {row.consequent_titles}. Trong {row.antecedent_count:,} giỏ có đủ vế trái, {row.joint_count:,} giỏ cũng chứa phim vế phải: confidence={row.confidence * 100:.1f}%. Support={row.support:.3f}; lift={row.lift:.3f}; Kulczynski={row.kulczynski:.3f}; IR={row.ir:.3f}. Tỷ lệ thích vế phải trong nhóm khớp luật cao gấp {row.lift:.2f} lần tỷ lệ nền. Chỉ đưa phim này vào ứng viên khi người dùng chưa đánh giá phim đó.")
+rule_paragraphs.append('Các luật có vế phải khác nhau và minh họa quan hệ trong tập train. Confidence là tỷ lệ quan sát của nhóm giao dịch, chưa phải xác suất đã hiệu chỉnh cho một cá nhân. IR cho biết chênh lệch độ phổ biến giữa hai vế; cần đọc cùng lift và Kulczynski.')
 add(4, '4.4. Năm luật tiêu biểu và cơ chế giải thích', rule_paragraphs)
+
+add(4, '4.5. Từ luật kết hợp đến danh sách gợi ý', [
+    'Gọi H là tập phim người dùng đã thích và V là toàn bộ phim đã đánh giá. Luật A→B được kích hoạt khi A là tập con của H. Chỉ giữ phim thuộc B nhưng không thuộc V và có trong danh mục ứng viên; khi lọc thể loại, phim còn phải thỏa bộ lọc đó.',
+    'Hàm xếp hạng trong mã nguồn: score(A→B) = confidence × log₂(max(lift, 1)) × √support. Đây là quy tắc kết hợp được dự án ấn định cho thực nghiệm, không phải một công thức tối ưu đã được chứng minh. Nếu nhiều luật cùng gợi ý một phim, lấy điểm lớn nhất và giữ luật đó làm lời giải thích; hòa điểm được sắp theo MovieID.',
+    'Lấy tối đa K phim có điểm cao nhất. Nếu chưa đủ K, bổ sung từ danh sách phim phổ biến của train, tiếp tục loại phim đã đánh giá và phim trùng. Cơ chế này tạo một danh sách kết hợp luật và fallback, vì vậy số lượng luật lớn không đồng nghĩa mọi vị trí trong Top-K đều do luật tạo ra.',
+    f"Trong lần đánh giá test, {rec['rule_slot_fraction'] * 100:.2f}% vị trí thực trả về có nguồn từ luật; phần còn lại từ fallback. Độ bao phủ danh mục của cả hai phương pháp là {rec['catalog_coverage'] * 100:.2f}%. Giới hạn 120 phim ở bước khai phá khiến kết quả tập trung vào phim quen thuộc; đây là một giới hạn của thiết kế, chưa phải bằng chứng về nguyên nhân duy nhất khiến Recall@10 không cải thiện.",
+    'Ví dụ thao tác: chọn các phim ở vế trái của một luật trong mục 4.4, kiểm tra phim vế phải xuất hiện trong tập ứng viên và mở phần giải thích. Thứ hạng thực tế còn phụ thuộc các luật khác, phim đã đánh giá, bộ lọc và K; ví dụ này là hướng dẫn kiểm tra, không gán một thứ hạng chưa được đo.'
+])
 
 cv = csv('classification_cv_summary')
 add(5, 'Chương 5. Phân lớp — phương pháp và thiết kế thực nghiệm', [
@@ -208,11 +218,23 @@ add(5, '5.3. ROC, PR và ý nghĩa của mô hình cơ sở', [
     'Baseline lớp phổ biến có thể có F1 tương đối cao dù không xếp hạng được các mẫu: AUC của điểm hằng là 0,5. Vì vậy phải xem nhiều độ đo, cùng định nghĩa lớp dương và cùng tập dữ liệu, thay vì kết luận chỉ từ một chỉ số.',
     'Dữ liệu chỉ có nhãn ở những phim người dùng đã chọn đánh giá. Kết quả này chưa đo khả năng dự đoán mọi phim chưa xem; cũng chưa kiểm tra hiệu quả của một hệ thống gợi ý trực tuyến.'
 ], images=[('reports/figures/16_roc_pr.png', 'ROC và PR của các mô hình trên cùng tập test.')])
+error_groups = csv('classification_error_groups').set_index('group')
+error_examples = csv('classification_error_examples')
+example = error_examples.iloc[0]
 add(5, '5.4. Phân tích lỗi và giải thích đặc trưng', [
-    'Các lỗi được phân nhóm thành người dùng mới, phim mới và cặp người dùng/phim đã có lịch sử. Những trường hợp chưa có lịch sử dùng prior cố định; vì thế chất lượng nhóm này cần được xem riêng thay vì chỉ dùng trung bình toàn test.',
+    f"Nhóm người dùng mới có {int(error_groups.loc['new_user', 'rows']):,} đánh giá, F1={error_groups.loc['new_user', 'f1']:.4f}; nhóm cặp người dùng/phim đã biết có {int(error_groups.loc['known_user_and_movie', 'rows']):,} đánh giá, F1={error_groups.loc['known_user_and_movie', 'f1']:.4f}. F1 nhóm người dùng mới cao hơn trong lần đo này không chứng minh cold-start dễ hơn: tỷ lệ lớp và độ khó các nhóm có thể khác nhau.",
+    f"Ví dụ false positive: người dùng {int(example.user_id)}, phim {int(example.movie_id)}, điểm gốc {int(example.rating)}, mô hình cho điểm dự đoán thích {example.probability:.4f}; với ngưỡng {chosen['threshold']:.2f}, hàng này bị dự đoán là thích. Toàn bộ test có {evaluation['confusion_matrix'][0][1]:,} false positive và {evaluation['confusion_matrix'][1][0]:,} false negative.",
     'Hệ số logistic phản ánh mô hình trong biểu diễn hiện tại, không phải tác động nhân quả của một thuộc tính. Các đặc trưng lịch sử có thể tương quan; dấu và độ lớn hệ số cần đọc cùng chuẩn hóa và mã hóa.',
     'Ví dụ sai được lưu trong classification_error_examples.csv, kèm nhãn, dự đoán và điểm. Sau khi xem test, các phát hiện lỗi chỉ phục vụ giới hạn/hướng phát triển; không chỉnh ngưỡng rồi báo lại cùng test như một kết quả độc lập.'
 ], table=csv('classification_error_groups').rename(columns={'group': 'Nhóm', 'rows': 'Số mẫu', 'f1': 'F1', 'error_rate': 'Tỷ lệ lỗi'}), images=[('reports/figures/18_logistic_coefficients.png', 'Các hệ số có trị tuyệt đối lớn trong logistic.')])
+
+add(5, '5.5. Nguyên lý mô hình và ý nghĩa đánh giá', [
+    'Bernoulli Naïve Bayes giả định các đặc trưng nhị phân độc lập có điều kiện theo lớp [5]. Với n_c mẫu lớp c và n_jc mẫu có đặc trưng j bằng 1, ước lượng có làm trơn là θ_jc=(n_jc+α)/(n_c+2α). Prior lớp lấy từ tần suất lớp của phần huấn luyện.',
+    'Điểm log của lớp: log P(c) + tổng theo j của [x_j log θ_jc + (1−x_j) log(1−θ_jc)]. Tính cả sự có mặt và vắng mặt của đặc trưng. Mã dùng logsumexp để chuẩn hóa các điểm thành xác suất mà giảm rủi ro tràn/thiếu số; alpha phải dương và đầu vào được kiểm tra chỉ chứa 0/1.',
+    f"Logistic Regression dùng p(y=1|x)=1/(1+exp(−(wᵀx+b))) với regularization L2 và C={class_selection['parameters']['logistic']:g}. Mô hình này thuộc họ tuyến tính phân biệt, khác họ xác suất sinh của Naïve Bayes. Dữ liệu số được chuẩn hóa và biến định danh được mã hóa trên train; các ngưỡng tạo đặc trưng nhị phân của NB cũng được học trong phần train tương ứng.",
+    'Precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2×precision×recall/(precision+recall). ROC-AUC đánh giá thứ hạng qua các ngưỡng; F1 phụ thuộc ngưỡng đã chọn. Các công thức và API đánh giá được đối chiếu tài liệu scikit-learn [5].',
+    f"Ngưỡng logistic {chosen['threshold']:.2f} cho recall {chosen['recall'] * 100:.2f}% nhưng precision chỉ {chosen['precision'] * 100:.2f}%. Kết quả phù hợp một bản thử nghiệm ưu tiên thu hồi nhiều đánh giá tích cực; muốn giảm gợi ý sai cần chốt chi phí lỗi và thiết kế đánh giá mới, thay vì tự sửa ngưỡng sau khi đọc test."
+])
 
 add(6, 'Chương 6. Phân cụm — biểu diễn và chọn số cụm', [
     'Hồ sơ người dùng được tính từ các phim đã thích trong train. Mỗi phim phân bổ trọng số đều cho các thể loại của nó; vector sau cùng có tổng bằng 1. Chỉ phân cụm người có ít nhất 5 phim thích, báo cáo riêng người chưa đủ lịch sử.',
@@ -220,7 +242,8 @@ add(6, 'Chương 6. Phân cụm — biểu diễn và chọn số cụm', [
     f"So sánh K-means và phân cấp Ward ở k=2…6, cùng dữ liệu và mẫu silhouette cố định tối đa {cluster_selection['silhouette_sample']} người. Chọn {cluster_selection['algorithm']}, k={cluster_selection['k']} theo silhouette cao nhất; elbow giúp xem mức giảm inertia, không coi điểm khuỷu là quy tắc tuyệt đối."
 ], images=[('reports/figures/11_cluster_selection.png', 'Elbow và silhouette trên cùng tập hồ sơ người dùng train.')])
 add(6, '6.2. Chân dung các nhóm khán giả', [
-    'Tên cụm được tạo từ hai thể loại có tỷ trọng trung bình cao nhất sau khi phân cụm. Tên này chỉ là nhãn mô tả, không hàm ý người trong cụm chỉ thích hai thể loại hoặc mọi thành viên đều giống nhau.',
+    'Cụm 0 có 1.648 người dùng, nổi bật Action / Drama / Comedy; cụm 1 có 3.159 người dùng, nổi bật Drama / Comedy / Thriller. Tỷ trọng thể loại cao nhất tương ứng là 16,86% và 28,91%. Tên cụm lấy từ hai thể loại đứng đầu, là nhãn mô tả trung bình và không đồng nghĩa mọi thành viên đều chỉ thích các thể loại đó.',
+    'Với cụm thiên Action / Drama, có thể thử một bộ sưu tập phim hành động gắn với luật đồng sở thích; với cụm Drama / Comedy, có thể thử bộ lọc thiên nội dung tâm lý/hài. Đây là đề xuất thử nghiệm từ chân dung, chưa phải kết quả đo hiệu quả chiến dịch.',
     f"Silhouette {cluster_selection['silhouette']:.4f} cho thấy sự phân tách có giới hạn. Có thể dùng chân dung để thiết kế bộ lọc nội dung thử nghiệm, nhưng chưa đủ để chia chiến dịch cứng hoặc suy đoán đặc điểm cá nhân ngoài dữ liệu.",
     'Bảng quy mô và tỷ trọng giúp tránh đọc màu heatmap mà bỏ qua số người. Dashboard có thể lọc tuổi/cụm để xem lại phạm vi; người dùng thiếu lịch sử không bị gán một nhãn cụm giả.'
 ], table=csv('cluster_portraits')[['cluster', 'users', 'name', 'top_share']].rename(columns={'cluster': 'Cụm', 'users': 'Người dùng', 'name': 'Nhãn mô tả', 'top_share': 'Tỷ trọng thể loại đầu'}), images=[('reports/figures/12_cluster_portraits.png', 'Tỷ trọng thể loại trung bình trong từng cụm (%).')])
@@ -233,7 +256,8 @@ graph = read_json(ART / 'movie_graph.json')
 add(6, '6.4. Đồ thị phim và phim trung tâm', [
     f"Mỗi nút là phim, cạnh có hướng A→B khi có luật đơn A→B đạt ngưỡng; trọng số là lift. Mạng đầy đủ có {len(graph['nodes'])} nút và {len(graph['edges'])} cạnh. Luật có nhiều phim ở vế trái vẫn tồn tại trong hệ gợi ý, nhưng không được chuyển sai thành cạnh đôi.",
     'Tính bậc vào/ra và PageRank có trọng số trên mạng đầy đủ. Hình chỉ hiển thị tối đa 35 phim và 100 cạnh để đọc được; độ trung tâm không được tính lại trên mạng con rồi báo như kết quả đầy đủ.',
-    'Phim có PageRank cao giữ vai trò liên kết trong tập luật đã chọn; không đồng nghĩa phim có chất lượng cao, doanh thu cao hoặc phù hợp mọi khán giả. Giới hạn top 120 phim và các ngưỡng ảnh hưởng trực tiếp đến mạng.'
+    'Ba phim đứng đầu PageRank là The Empire Strikes Back (0,2345), A New Hope (0,2063) và Raiders of the Lost Ark (0,1607). Hai phim Star Wars đứng đầu gợi ý một cấu trúc liên kết tập trung quanh các phim cùng thương hiệu trong bộ luật này; cần đọc cùng tần suất và ngưỡng lọc.',
+    'PageRank cao mô tả vị trí liên kết trong mạng đã xây dựng, không đo chất lượng hay doanh thu phim. Giới hạn top 120 phim và các ngưỡng ảnh hưởng trực tiếp đến cấu trúc mạng.'
 ], table=csv('movie_centrality').head(5)[['movie_id', 'title', 'pagerank']].rename(columns={'movie_id': 'ID', 'title': 'Phim', 'pagerank': 'PageRank'}), images=[('reports/figures/14_movie_network.png', 'Mạng con hiển thị; nhãn là MovieID, tên đầy đủ trong bảng centrality.')])
 
 add(7, 'Chương 7. Triển khai — dashboard và thao tác demo', [
@@ -264,17 +288,18 @@ add(9, 'TÀI LIỆU THAM KHẢO', [
     '[1] S. Russell, P. Norvig, Artificial Intelligence: A Modern Approach, Pearson, 2022. Theo danh mục tài liệu học phần.',
     '[2] Lê Văn Phùng, Quách Xuân Trưởng, Khai phá dữ liệu, NXB Thông tin và Truyền thông, 2017. Theo danh mục học phần.',
     '[3] F. M. Harper and J. A. Konstan, “The MovieLens Datasets: History and Context,” ACM TiiS, vol. 5, no. 4, article 19, 2015. doi:10.1145/2827872.',
-    '[4] R. Agrawal and R. Srikant, “Fast Algorithms for Mining Association Rules,” VLDB, 1994, pp. 487–499.',
-    '[5] scikit-learn 1.6.1 documentation: https://scikit-learn.org/1.6/ — preprocessing, models, time CV and metrics.',
+    '[4] R. Agrawal and R. Srikant, “Fast Algorithms for Mining Association Rules,” Proc. 20th VLDB, 1994, pp. 487–499. https://www.vldb.org/conf/1994/P487.PDF.',
+    '[5] scikit-learn developers, scikit-learn 1.6.1 documentation: https://scikit-learn.org/1.6/; Bernoulli NB: https://scikit-learn.org/1.6/modules/naive_bayes.html#bernoulli-naive-bayes. Truy cập 08/12/2026.',
     '[6] mlxtend documentation: https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/apriori/ — frequent itemsets reference.',
     '[7] Streamlit documentation: https://docs.streamlit.io/ — dashboard and AppTest.',
     '[8] GroupLens, MovieLens 1M: https://grouplens.org/datasets/movielens/1m/ — dữ liệu, schema và điều kiện sử dụng.',
     '[9] TensorFlow Datasets, movielens checksum registry: https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/url_checksums/movielens.txt.',
+    '[10] Khoa Công nghệ thông tin, Trường Đại học Điện lực, Hướng dẫn thi báo cáo chuyên đề và danh mục đề tài, học phần 004759, học kỳ I, năm học 2026–2027. Tài liệu yêu cầu do người dùng cung cấp.',
     'Mã nguồn tham khảo thuật toán: nguyên lý trong [4], đối chiếu API [5]–[6]. Các module viết từ đầu trong dự án có hỗ trợ AI; xem phụ lục khai báo.'
 ], kind='references')
 add(10, 'PHỤ LỤC A. Chạy lại và cấu hình thực nghiệm', [
     'Tạo môi trường Python 3.12, cài requirements.txt. Trong dự án hiện tại, dùng trực tiếp .venv/Scripts/python.exe. Tải dữ liệu bằng scripts/download_data.py; script kiểm tra SHA-256 trước giải nén và giữ nguyên dữ liệu gốc.',
-    'Chạy scripts/run_pipeline.py để lần lượt chuẩn bị, phân lớp, luật, phân cụm/đồ thị và đánh giá cuối. Có thể chạy --stage prepare/classify/rules/cluster/evaluate. Chạy scripts/build_publication.py, npm ci và npm run documents để tạo bộ tài liệu.',
+    'Chạy scripts/run_pipeline.py để lần lượt chuẩn bị, phân lớp, luật, phân cụm/đồ thị và đánh giá cuối. Có thể chạy --stage prepare/classify/rules/cluster/evaluate. Tạo báo cáo bằng scripts/build_publication.py, node scripts/render_documents.mjs --report-only, node scripts/export_report_pdf.mjs rồi scripts/finalize_docx.py và scripts/inspect_publication.py; thư viện Node.js cài bằng npm ci --ignore-scripts.',
     'Mở dashboard bằng python -m streamlit run app/dashboard.py. scripts/capture_demo.mjs chụp ảnh thực bằng Edge; hướng dẫn chi tiết và phiên bản thư viện nằm trong README, requirements.txt và package-lock.json.',
     'Đổi support để minh họa bằng --stage rules --support 0.1; đổi số cụm bằng --stage cluster --clusters 3. Các kết quả demo được ghi riêng, không thay thế artifacts chốt phục vụ đánh giá và báo cáo.',
     f"Dấu vân tay cấu hình đánh giá: {evaluation['selection_fingerprint']}. Test đã được đọc để đánh giá; nếu thay đổi cấu hình sau đó, phải lưu thí nghiệm mới và công khai việc đã xem test."
@@ -294,7 +319,7 @@ add(10, 'PHỤ LỤC C. Phân công và khai báo hỗ trợ AI', [
 
 body_count = sum(page['kind'] == 'body' for page in pages)
 report_spec = {'title': 'PT10 — Phân tích hành vi xem phim và gợi ý dựa trên luật kết hợp', 'date': '2026-12-08',
-               'status': 'AI-assisted technical reference draft; student review required', 'body_sections': body_count,
+               'status': 'AI-assisted report draft with verified experiment results; member details pending', 'body_sections': body_count,
                'project_info': info, 'evaluation_fingerprint': evaluation['selection_fingerprint'], 'pages': pages}
 write_json(REPORTS / 'project_report.spec.json', report_spec)
 html_pages = []

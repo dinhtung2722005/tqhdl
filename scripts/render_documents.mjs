@@ -8,7 +8,8 @@ import { PaperEngine, loadFont } from '@paperjsx/json-to-pptx';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const reports = path.join(root, 'reports');
 const report = JSON.parse(fs.readFileSync(path.join(reports, 'project_report.spec.json'), 'utf8'));
-const slides = JSON.parse(fs.readFileSync(path.join(reports, 'slides.spec.json'), 'utf8'));
+const reportOnly = process.argv.includes('--report-only');
+const slides = reportOnly ? null : JSON.parse(fs.readFileSync(path.join(reports, 'slides.spec.json'), 'utf8'));
 const imageSource = file => `data:image/png;base64,${fs.readFileSync(path.join(root, file)).toString('base64')}`;
 function imageDimensions(file, maxWidth = 560, maxHeight = 380) {
   const bytes = fs.readFileSync(path.join(root, file));
@@ -49,6 +50,7 @@ if (!result.buffer.length) throw new Error('DOCX is empty');
 console.log(`DOCX generated: ${result.buffer.length} bytes`);
 if (result.warnings?.length) console.log(JSON.stringify(result.warnings));
 
+if (!reportOnly) {
 const font = 'C:/Windows/Fonts/arial.ttf';
 if (fs.existsSync(font)) loadFont('Arial', fs.readFileSync(font));
 const presentation = {
@@ -71,5 +73,6 @@ const pptx = await PaperEngine.render(presentation);
 fs.writeFileSync(path.join(reports, 'slides.pptx'), pptx);
 if (!pptx.length) throw new Error('PPTX is empty');
 console.log(`PPTX generated: ${pptx.length} bytes; ${slides.slides.length} slides`);
-// Vietnamese font embedding in the PDF package requires Pro. Export the DOCX through installed Word instead.
+}
+// Export the report HTML through Edge to preserve Vietnamese text in the PDF.
 console.log('Next: node scripts/export_report_pdf.mjs');

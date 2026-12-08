@@ -6,15 +6,19 @@
 
 TRƯỜNG ĐẠI HỌC ĐIỆN LỰC — KHOA CÔNG NGHỆ THÔNG TIN
 
-BÁO CÁO CHUYÊN ĐỀ — HỌC PHẦN 004759 — ĐỀ TÀI PT10
+BÁO CÁO CHUYÊN ĐỀ — PHÂN TÍCH VÀ TRỰC QUAN HÓA DỮ LIỆU
+
+HỌC PHẦN 004759 — ĐỀ TÀI PT10
 
 Lớp: ................................    Nhóm: ................
 
 BẢN THAM KHẢO KỸ THUẬT CÓ HỖ TRỢ AI — nhóm kiểm chứng và hoàn thiện trước khi nộp.
 
-Dữ liệu: MovieLens 1M (GroupLens). Ngày xây dựng bản kỹ thuật: 08/12/2026.
+Dữ liệu: MovieLens 1M (GroupLens). Bản báo cáo cập nhật ngày 08/12/2026.
 
-Thông tin thành viên, đóng góp, ngày thi và xác nhận học thuật chưa được cung cấp; không tự điền tên hoặc chữ ký.
+Giảng viên hướng dẫn: ........................................................
+
+Sinh viên thực hiện / MSSV: xem bảng phân công ở Phụ lục C.
 
 ## TÓM TẮT DÀNH CHO NGƯỜI QUẢN LÝ
 
@@ -36,14 +40,14 @@ Báo cáo ghi rõ kết quả chưa đạt, giới hạn dữ liệu, phạm vi 
 - Chương 2. Hiểu dữ liệu — nguồn và thang đo — trang 8
 - Chương 3. Chuẩn bị dữ liệu — tích hợp và kiểm soát chất lượng — trang 13
 - Chương 4. Khai phá luật — giao dịch và Apriori — trang 17
-- Chương 5. Phân lớp — phương pháp và thiết kế thực nghiệm — trang 21
-- Chương 6. Phân cụm — biểu diễn và chọn số cụm — trang 25
-- Chương 7. Triển khai — dashboard và thao tác demo — trang 29
-- Chương 8. Kết luận và hướng phát triển — trang 32
-- TÀI LIỆU THAM KHẢO — trang 33
-- PHỤ LỤC A. Chạy lại và cấu hình thực nghiệm — trang 34
-- PHỤ LỤC B. Trích đoạn thuật toán viết từ đầu — trang 35
-- PHỤ LỤC C. Phân công và khai báo hỗ trợ AI — trang 36
+- Chương 5. Phân lớp — phương pháp và thiết kế thực nghiệm — trang 22
+- Chương 6. Phân cụm — biểu diễn và chọn số cụm — trang 27
+- Chương 7. Triển khai — dashboard và thao tác demo — trang 31
+- Chương 8. Kết luận và hướng phát triển — trang 34
+- TÀI LIỆU THAM KHẢO — trang 35
+- PHỤ LỤC A. Chạy lại và cấu hình thực nghiệm — trang 36
+- PHỤ LỤC B. Trích đoạn thuật toán viết từ đầu — trang 37
+- PHỤ LỤC C. Phân công và khai báo hỗ trợ AI — trang 38
 
 ## DANH MỤC HÌNH
 
@@ -54,15 +58,15 @@ Báo cáo ghi rõ kết quả chưa đạt, giới hạn dữ liệu, phạm vi 
 - Hình 3.1. Thông tin giữ lại khi giảm chiều ma trận thích trong train. — trang 16
 - Hình 4.1. Ảnh hưởng của ngưỡng và Recall@10 validation; lựa chọn không dựa vào test. — trang 18
 - Hình 4.2. Support–confidence và lift của các luật đạt ngưỡng. — trang 19
-- Hình 5.1. Ma trận nhầm lẫn; trục thực tế và dự đoán được ghi rõ. — trang 22
-- Hình 5.2. ROC và PR của các mô hình trên cùng tập test. — trang 23
-- Hình 5.3. Các hệ số có trị tuyệt đối lớn trong logistic. — trang 24
-- Hình 6.1. Elbow và silhouette trên cùng tập hồ sơ người dùng train. — trang 25
-- Hình 6.2. Tỷ trọng thể loại trung bình trong từng cụm (%). — trang 26
-- Hình 6.3. Phép chiếu PCA phục vụ minh họa; không phải không gian dùng tính silhouette. — trang 27
-- Hình 6.4. Mạng con hiển thị; nhãn là MovieID, tên đầy đủ trong bảng centrality. — trang 28
-- Hình 7.1. Màn hình thực tế của dashboard tại độ phân giải 1600×1050. — trang 29
-- Hình 7.2. So sánh luật và phổ biến trên cùng ứng viên và tập người dùng đủ điều kiện. — trang 30
+- Hình 5.1. Ma trận nhầm lẫn; trục thực tế và dự đoán được ghi rõ. — trang 23
+- Hình 5.2. ROC và PR của các mô hình trên cùng tập test. — trang 24
+- Hình 5.3. Các hệ số có trị tuyệt đối lớn trong logistic. — trang 25
+- Hình 6.1. Elbow và silhouette trên cùng tập hồ sơ người dùng train. — trang 27
+- Hình 6.2. Tỷ trọng thể loại trung bình trong từng cụm (%). — trang 28
+- Hình 6.3. Phép chiếu PCA phục vụ minh họa; không phải không gian dùng tính silhouette. — trang 29
+- Hình 6.4. Mạng con hiển thị; nhãn là MovieID, tên đầy đủ trong bảng centrality. — trang 30
+- Hình 7.1. Màn hình thực tế của dashboard tại độ phân giải 1600×1050. — trang 31
+- Hình 7.2. So sánh luật và phổ biến trên cùng ứng viên và tập người dùng đủ điều kiện. — trang 32
 
 ## DANH MỤC BẢNG
 
@@ -74,13 +78,13 @@ Báo cáo ghi rõ kết quả chưa đạt, giới hạn dữ liệu, phạm vi 
 - Bảng 3.2. 3.2. Chia theo thời gian và ranh giới thông tin — trang 14
 - Bảng 3.3. 3.3. Chuẩn hóa điểm và thí nghiệm thiếu có kiểm soát — trang 15
 - Bảng 4.1. Chương 4. Khai phá luật — giao dịch và Apriori — trang 17
-- Bảng 5.1. Chương 5. Phân lớp — phương pháp và thiết kế thực nghiệm — trang 21
-- Bảng 5.2. 5.2. Kết quả phân lớp trên test giữ riêng — trang 22
-- Bảng 5.3. 5.4. Phân tích lỗi và giải thích đặc trưng — trang 24
-- Bảng 6.1. 6.2. Chân dung các nhóm khán giả — trang 26
-- Bảng 6.2. 6.4. Đồ thị phim và phim trung tâm — trang 28
-- Bảng 7.1. 7.3. Đối chiếu mục tiêu, khuyến nghị và hạn chế — trang 31
-- Bảng 10.1. PHỤ LỤC C. Phân công và khai báo hỗ trợ AI — trang 36
+- Bảng 5.1. Chương 5. Phân lớp — phương pháp và thiết kế thực nghiệm — trang 22
+- Bảng 5.2. 5.2. Kết quả phân lớp trên test giữ riêng — trang 23
+- Bảng 5.3. 5.4. Phân tích lỗi và giải thích đặc trưng — trang 25
+- Bảng 6.1. 6.2. Chân dung các nhóm khán giả — trang 28
+- Bảng 6.2. 6.4. Đồ thị phim và phim trung tâm — trang 30
+- Bảng 7.1. 7.3. Đối chiếu mục tiêu, khuyến nghị và hạn chế — trang 33
+- Bảng 10.1. PHỤ LỤC C. Phân công và khai báo hỗ trợ AI — trang 38
 
 ## Chương 1. Hiểu nghiệp vụ — bối cảnh và câu hỏi
 
@@ -130,7 +134,7 @@ Gợi ý,Recall@10 vượt phổ biến,Cùng ứng viên và loại phim đã b
 
 ## Chương 2. Hiểu dữ liệu — nguồn và thang đo
 
-MovieLens 1M do GroupLens phát hành. Ba bảng ratings.dat, users.dat và movies.dat liên kết qua UserID/MovieID. Dữ liệu được ưu tiên tải từ nguồn; khi nguồn lỗi chứng chỉ, dùng bản sao cố định theo commit nhưng bắt buộc khớp SHA-256 bản ZIP gốc trong danh mục TensorFlow Datasets.
+MovieLens 1M do GroupLens phát hành [3], [8]. Ba bảng ratings.dat, users.dat và movies.dat liên kết qua UserID/MovieID. Dữ liệu được ưu tiên tải từ nguồn; khi nguồn lỗi chứng chỉ, dùng bản sao cố định theo commit nhưng bắt buộc khớp SHA-256 bản ZIP gốc trong danh mục TensorFlow Datasets.
 
 Manifest giữ URL tải thực tế và hash từng tệp. Không đổi tên tuổi thành tuổi chính xác hoặc coi nghề nghiệp, ID và mã vùng là biến liên tục. Thể loại là đa nhãn; tách thể loại chỉ trong các góc nhìn phù hợp, không nhân bản bảng đánh giá chính.
 
@@ -296,7 +300,7 @@ Ma trận train có kích thước 4870×3633, gồm 407,879 tương tác tích 
 
 TruncatedSVD được fit trên train với seed 42. 64 thành phần giữ 37.33% phương sai. Các mức 8/16/32/64 là tổng tích lũy theo cùng một phép phân rã 64 chiều, không phải bốn lần tối ưu độc lập.
 
-SVD phục vụ đánh giá giảm chiều và biểu diễn người dùng. Mô hình phân lớp hiện dùng đặc trưng lịch sử cùng metadata để giữ cách giải thích rõ; không tuyên bố SVD đã cải thiện phân lớp khi chưa thực nghiệm so sánh điều đó.
+SVD phục vụ đánh giá giảm chiều và biểu diễn người dùng [5]. Mô hình phân lớp hiện dùng đặc trưng lịch sử cùng metadata để giữ cách giải thích rõ; không tuyên bố SVD đã cải thiện phân lớp khi chưa thực nghiệm so sánh điều đó.
 
 ![Hình 3.1. Thông tin giữ lại khi giảm chiều ma trận thích trong train.](figures/08_svd_variance.png)
 
@@ -306,7 +310,7 @@ Tập giao dịch gồm 4,870 người dùng có đánh giá trong train, kể c
 
 Để kiểm soát chi phí, giới hạn 120 phim có nhiều lượt thích nhất trong train và độ dài tập mục 3. Giữ 115,927/407,879 tương tác tích cực. Giới hạn này làm giảm khả năng gợi ý phim đuôi dài và phải nêu khi đánh giá.
 
-Apriori dùng tính chất mọi tập con của tập phổ biến đều phổ biến để tỉa ứng viên. Danh sách người dùng của từng tập được lưu bằng bitset; phép giao và đếm bit là cách tính support, vẫn sinh và tỉa theo Apriori. Kết quả được đối chiếu thư viện trên cùng dữ liệu và mẫu số.
+Apriori dùng tính chất mọi tập con của tập phổ biến đều phổ biến để tỉa ứng viên [4]. Danh sách người dùng của từng tập được lưu bằng bitset; phép giao và đếm bit là cách tính support, vẫn sinh và tỉa theo Apriori. Kết quả được đối chiếu thư viện trên cùng dữ liệu và mẫu số.
 
 Bảng 4.1. Chương 4. Khai phá luật — giao dịch và Apriori
 
@@ -342,17 +346,29 @@ Tập luật vẫn có thiên lệch do người dùng tự chọn phim để đ
 
 ## 4.4. Năm luật tiêu biểu và cơ chế giải thích
 
-Luật 1: Terminator, The (1984) + Lethal Weapon (1987) → Die Hard (1988). Có 402 giỏ đồng xuất hiện; support=0.083, confidence=0.804, lift=3.995, Kulczynski=0.607, IR=0.445. Đây là căn cứ có thể hiển thị để giải thích một đề xuất khi lịch sử người dùng khớp vế trái.
+Luật 1: Terminator, The (1984) + Lethal Weapon (1987) → Die Hard (1988). Trong 500 giỏ có đủ vế trái, 402 giỏ cũng chứa phim vế phải: confidence=80.4%. Support=0.083; lift=3.995; Kulczynski=0.607; IR=0.445. Tỷ lệ thích vế phải trong nhóm khớp luật cao gấp 4.00 lần tỷ lệ nền. Chỉ đưa phim này vào ứng viên khi người dùng chưa đánh giá phim đó.
 
-Luật 2: Raiders of the Lost Ark (1981) + Lethal Weapon (1987) → Indiana Jones and the Last Crusade (1989). Có 426 giỏ đồng xuất hiện; support=0.087, confidence=0.718, lift=3.706, Kulczynski=0.585, IR=0.316. Đây là căn cứ có thể hiển thị để giải thích một đề xuất khi lịch sử người dùng khớp vế trái.
+Luật 2: Raiders of the Lost Ark (1981) + Lethal Weapon (1987) → Indiana Jones and the Last Crusade (1989). Trong 593 giỏ có đủ vế trái, 426 giỏ cũng chứa phim vế phải: confidence=71.8%. Support=0.087; lift=3.706; Kulczynski=0.585; IR=0.316. Tỷ lệ thích vế phải trong nhóm khớp luật cao gấp 3.71 lần tỷ lệ nền. Chỉ đưa phim này vào ứng viên khi người dùng chưa đánh giá phim đó.
 
-Luật 3: Taxi Driver (1976) + Godfather, The (1972) → Godfather: Part II, The (1974). Có 407 giỏ đồng xuất hiện; support=0.084, confidence=0.774, lift=3.496, Kulczynski=0.576, IR=0.461. Đây là căn cứ có thể hiển thị để giải thích một đề xuất khi lịch sử người dùng khớp vế trái.
+Luật 3: Taxi Driver (1976) + Godfather, The (1972) → Godfather: Part II, The (1974). Trong 526 giỏ có đủ vế trái, 407 giỏ cũng chứa phim vế phải: confidence=77.4%. Support=0.084; lift=3.496; Kulczynski=0.576; IR=0.461. Tỷ lệ thích vế phải trong nhóm khớp luật cao gấp 3.50 lần tỷ lệ nền. Chỉ đưa phim này vào ứng viên khi người dùng chưa đánh giá phim đó.
 
-Luật 4: Jurassic Park (1993) + Alien (1979) → Aliens (1986). Có 402 giỏ đồng xuất hiện; support=0.083, confidence=0.753, lift=3.478, Kulczynski=0.567, IR=0.438. Đây là căn cứ có thể hiển thị để giải thích một đề xuất khi lịch sử người dùng khớp vế trái.
+Luật 4: Jurassic Park (1993) + Alien (1979) → Aliens (1986). Trong 534 giỏ có đủ vế trái, 402 giỏ cũng chứa phim vế phải: confidence=75.3%. Support=0.083; lift=3.478; Kulczynski=0.567; IR=0.438. Tỷ lệ thích vế phải trong nhóm khớp luật cao gấp 3.48 lần tỷ lệ nền. Chỉ đưa phim này vào ứng viên khi người dùng chưa đánh giá phim đó.
 
-Luật 5: Indiana Jones and the Last Crusade (1989) → Raiders of the Lost Ark (1981) + Star Wars: Episode VI - Return of the Jedi (1983). Có 625 giỏ đồng xuất hiện; support=0.128, confidence=0.662, lift=3.463, Kulczynski=0.667, IR=0.010. Đây là căn cứ có thể hiển thị để giải thích một đề xuất khi lịch sử người dùng khớp vế trái.
+Luật 5: Indiana Jones and the Last Crusade (1989) → Raiders of the Lost Ark (1981) + Star Wars: Episode VI - Return of the Jedi (1983). Trong 944 giỏ có đủ vế trái, 625 giỏ cũng chứa phim vế phải: confidence=66.2%. Support=0.128; lift=3.463; Kulczynski=0.667; IR=0.010. Tỷ lệ thích vế phải trong nhóm khớp luật cao gấp 3.46 lần tỷ lệ nền. Chỉ đưa phim này vào ứng viên khi người dùng chưa đánh giá phim đó.
 
-Năm luật được chọn để trình bày có vế phải khác nhau, không phải danh sách “phim tốt nhất”. Khi áp dụng, loại mọi phim đã đánh giá, kể cả từng chấm thấp. Nhóm cần tự kiểm chứng ý nghĩa nghiệp vụ và viết lại diễn giải theo quy định học phần.
+Các luật có vế phải khác nhau và minh họa quan hệ trong tập train. Confidence là tỷ lệ quan sát của nhóm giao dịch, chưa phải xác suất đã hiệu chỉnh cho một cá nhân. IR cho biết chênh lệch độ phổ biến giữa hai vế; cần đọc cùng lift và Kulczynski.
+
+## 4.5. Từ luật kết hợp đến danh sách gợi ý
+
+Gọi H là tập phim người dùng đã thích và V là toàn bộ phim đã đánh giá. Luật A→B được kích hoạt khi A là tập con của H. Chỉ giữ phim thuộc B nhưng không thuộc V và có trong danh mục ứng viên; khi lọc thể loại, phim còn phải thỏa bộ lọc đó.
+
+Hàm xếp hạng trong mã nguồn: score(A→B) = confidence × log₂(max(lift, 1)) × √support. Đây là quy tắc kết hợp được dự án ấn định cho thực nghiệm, không phải một công thức tối ưu đã được chứng minh. Nếu nhiều luật cùng gợi ý một phim, lấy điểm lớn nhất và giữ luật đó làm lời giải thích; hòa điểm được sắp theo MovieID.
+
+Lấy tối đa K phim có điểm cao nhất. Nếu chưa đủ K, bổ sung từ danh sách phim phổ biến của train, tiếp tục loại phim đã đánh giá và phim trùng. Cơ chế này tạo một danh sách kết hợp luật và fallback, vì vậy số lượng luật lớn không đồng nghĩa mọi vị trí trong Top-K đều do luật tạo ra.
+
+Trong lần đánh giá test, 49.06% vị trí thực trả về có nguồn từ luật; phần còn lại từ fallback. Độ bao phủ danh mục của cả hai phương pháp là 3.33%. Giới hạn 120 phim ở bước khai phá khiến kết quả tập trung vào phim quen thuộc; đây là một giới hạn của thiết kế, chưa phải bằng chứng về nguyên nhân duy nhất khiến Recall@10 không cải thiện.
+
+Ví dụ thao tác: chọn các phim ở vế trái của một luật trong mục 4.4, kiểm tra phim vế phải xuất hiện trong tập ứng viên và mở phần giải thích. Thứ hạng thực tế còn phụ thuộc các luật khác, phim đã đánh giá, bộ lọc và K; ví dụ này là hướng dẫn kiểm tra, không gán một thứ hạng chưa được đo.
 
 ## Chương 5. Phân lớp — phương pháp và thiết kế thực nghiệm
 
@@ -408,7 +424,9 @@ Dữ liệu chỉ có nhãn ở những phim người dùng đã chọn đánh g
 
 ## 5.4. Phân tích lỗi và giải thích đặc trưng
 
-Các lỗi được phân nhóm thành người dùng mới, phim mới và cặp người dùng/phim đã có lịch sử. Những trường hợp chưa có lịch sử dùng prior cố định; vì thế chất lượng nhóm này cần được xem riêng thay vì chỉ dùng trung bình toàn test.
+Nhóm người dùng mới có 74,005 đánh giá, F1=0.7574; nhóm cặp người dùng/phim đã biết có 75,930 đánh giá, F1=0.7386. F1 nhóm người dùng mới cao hơn trong lần đo này không chứng minh cold-start dễ hơn: tỷ lệ lớp và độ khó các nhóm có thể khác nhau.
+
+Ví dụ false positive: người dùng 326, phim 1193, điểm gốc 3, mô hình cho điểm dự đoán thích 0.7408; với ngưỡng 0.35, hàng này bị dự đoán là thích. Toàn bộ test có 43,491 false positive và 7,517 false negative.
 
 Hệ số logistic phản ánh mô hình trong biểu diễn hiện tại, không phải tác động nhân quả của một thuộc tính. Các đặc trưng lịch sử có thể tương quan; dấu và độ lớn hệ số cần đọc cùng chuẩn hóa và mã hóa.
 
@@ -428,6 +446,18 @@ new_user,74005,0.7574,0.3266
 
 ![Hình 5.3. Các hệ số có trị tuyệt đối lớn trong logistic.](figures/18_logistic_coefficients.png)
 
+## 5.5. Nguyên lý mô hình và ý nghĩa đánh giá
+
+Bernoulli Naïve Bayes giả định các đặc trưng nhị phân độc lập có điều kiện theo lớp [5]. Với n_c mẫu lớp c và n_jc mẫu có đặc trưng j bằng 1, ước lượng có làm trơn là θ_jc=(n_jc+α)/(n_c+2α). Prior lớp lấy từ tần suất lớp của phần huấn luyện.
+
+Điểm log của lớp: log P(c) + tổng theo j của [x_j log θ_jc + (1−x_j) log(1−θ_jc)]. Tính cả sự có mặt và vắng mặt của đặc trưng. Mã dùng logsumexp để chuẩn hóa các điểm thành xác suất mà giảm rủi ro tràn/thiếu số; alpha phải dương và đầu vào được kiểm tra chỉ chứa 0/1.
+
+Logistic Regression dùng p(y=1|x)=1/(1+exp(−(wᵀx+b))) với regularization L2 và C=1. Mô hình này thuộc họ tuyến tính phân biệt, khác họ xác suất sinh của Naïve Bayes. Dữ liệu số được chuẩn hóa và biến định danh được mã hóa trên train; các ngưỡng tạo đặc trưng nhị phân của NB cũng được học trong phần train tương ứng.
+
+Precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2×precision×recall/(precision+recall). ROC-AUC đánh giá thứ hạng qua các ngưỡng; F1 phụ thuộc ngưỡng đã chọn. Các công thức và API đánh giá được đối chiếu tài liệu scikit-learn [5].
+
+Ngưỡng logistic 0.35 cho recall 90.96% nhưng precision chỉ 63.49%. Kết quả phù hợp một bản thử nghiệm ưu tiên thu hồi nhiều đánh giá tích cực; muốn giảm gợi ý sai cần chốt chi phí lỗi và thiết kế đánh giá mới, thay vì tự sửa ngưỡng sau khi đọc test.
+
 ## Chương 6. Phân cụm — biểu diễn và chọn số cụm
 
 Hồ sơ người dùng được tính từ các phim đã thích trong train. Mỗi phim phân bổ trọng số đều cho các thể loại của nó; vector sau cùng có tổng bằng 1. Chỉ phân cụm người có ít nhất 5 phim thích, báo cáo riêng người chưa đủ lịch sử.
@@ -440,7 +470,9 @@ So sánh K-means và phân cấp Ward ở k=2…6, cùng dữ liệu và mẫu s
 
 ## 6.2. Chân dung các nhóm khán giả
 
-Tên cụm được tạo từ hai thể loại có tỷ trọng trung bình cao nhất sau khi phân cụm. Tên này chỉ là nhãn mô tả, không hàm ý người trong cụm chỉ thích hai thể loại hoặc mọi thành viên đều giống nhau.
+Cụm 0 có 1.648 người dùng, nổi bật Action / Drama / Comedy; cụm 1 có 3.159 người dùng, nổi bật Drama / Comedy / Thriller. Tỷ trọng thể loại cao nhất tương ứng là 16,86% và 28,91%. Tên cụm lấy từ hai thể loại đứng đầu, là nhãn mô tả trung bình và không đồng nghĩa mọi thành viên đều chỉ thích các thể loại đó.
+
+Với cụm thiên Action / Drama, có thể thử một bộ sưu tập phim hành động gắn với luật đồng sở thích; với cụm Drama / Comedy, có thể thử bộ lọc thiên nội dung tâm lý/hài. Đây là đề xuất thử nghiệm từ chân dung, chưa phải kết quả đo hiệu quả chiến dịch.
 
 Silhouette 0.1550 cho thấy sự phân tách có giới hạn. Có thể dùng chân dung để thiết kế bộ lọc nội dung thử nghiệm, nhưng chưa đủ để chia chiến dịch cứng hoặc suy đoán đặc điểm cá nhân ngoài dữ liệu.
 
@@ -474,7 +506,9 @@ Mỗi nút là phim, cạnh có hướng A→B khi có luật đơn A→B đạt
 
 Tính bậc vào/ra và PageRank có trọng số trên mạng đầy đủ. Hình chỉ hiển thị tối đa 35 phim và 100 cạnh để đọc được; độ trung tâm không được tính lại trên mạng con rồi báo như kết quả đầy đủ.
 
-Phim có PageRank cao giữ vai trò liên kết trong tập luật đã chọn; không đồng nghĩa phim có chất lượng cao, doanh thu cao hoặc phù hợp mọi khán giả. Giới hạn top 120 phim và các ngưỡng ảnh hưởng trực tiếp đến mạng.
+Ba phim đứng đầu PageRank là The Empire Strikes Back (0,2345), A New Hope (0,2063) và Raiders of the Lost Ark (0,1607). Hai phim Star Wars đứng đầu gợi ý một cấu trúc liên kết tập trung quanh các phim cùng thương hiệu trong bộ luật này; cần đọc cùng tần suất và ngưỡng lọc.
+
+PageRank cao mô tả vị trí liên kết trong mạng đã xây dựng, không đo chất lượng hay doanh thu phim. Giới hạn top 120 phim và các ngưỡng ảnh hưởng trực tiếp đến cấu trúc mạng.
 
 Bảng 6.2. 6.4. Đồ thị phim và phim trung tâm
 
@@ -556,9 +590,9 @@ Trước khi nộp, nhóm cần tự kiểm chứng và hoàn thiện diễn gi�
 
 [3] F. M. Harper and J. A. Konstan, “The MovieLens Datasets: History and Context,” ACM TiiS, vol. 5, no. 4, article 19, 2015. doi:10.1145/2827872.
 
-[4] R. Agrawal and R. Srikant, “Fast Algorithms for Mining Association Rules,” VLDB, 1994, pp. 487–499.
+[4] R. Agrawal and R. Srikant, “Fast Algorithms for Mining Association Rules,” Proc. 20th VLDB, 1994, pp. 487–499. https://www.vldb.org/conf/1994/P487.PDF.
 
-[5] scikit-learn 1.6.1 documentation: https://scikit-learn.org/1.6/ — preprocessing, models, time CV and metrics.
+[5] scikit-learn developers, scikit-learn 1.6.1 documentation: https://scikit-learn.org/1.6/; Bernoulli NB: https://scikit-learn.org/1.6/modules/naive_bayes.html#bernoulli-naive-bayes. Truy cập 08/12/2026.
 
 [6] mlxtend documentation: https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/apriori/ — frequent itemsets reference.
 
@@ -568,13 +602,15 @@ Trước khi nộp, nhóm cần tự kiểm chứng và hoàn thiện diễn gi�
 
 [9] TensorFlow Datasets, movielens checksum registry: https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/url_checksums/movielens.txt.
 
+[10] Khoa Công nghệ thông tin, Trường Đại học Điện lực, Hướng dẫn thi báo cáo chuyên đề và danh mục đề tài, học phần 004759, học kỳ I, năm học 2026–2027. Tài liệu yêu cầu do người dùng cung cấp.
+
 Mã nguồn tham khảo thuật toán: nguyên lý trong [4], đối chiếu API [5]–[6]. Các module viết từ đầu trong dự án có hỗ trợ AI; xem phụ lục khai báo.
 
 ## PHỤ LỤC A. Chạy lại và cấu hình thực nghiệm
 
 Tạo môi trường Python 3.12, cài requirements.txt. Trong dự án hiện tại, dùng trực tiếp .venv/Scripts/python.exe. Tải dữ liệu bằng scripts/download_data.py; script kiểm tra SHA-256 trước giải nén và giữ nguyên dữ liệu gốc.
 
-Chạy scripts/run_pipeline.py để lần lượt chuẩn bị, phân lớp, luật, phân cụm/đồ thị và đánh giá cuối. Có thể chạy --stage prepare/classify/rules/cluster/evaluate. Chạy scripts/build_publication.py, npm ci và npm run documents để tạo bộ tài liệu.
+Chạy scripts/run_pipeline.py để lần lượt chuẩn bị, phân lớp, luật, phân cụm/đồ thị và đánh giá cuối. Có thể chạy --stage prepare/classify/rules/cluster/evaluate. Tạo báo cáo bằng scripts/build_publication.py, node scripts/render_documents.mjs --report-only, node scripts/export_report_pdf.mjs rồi scripts/finalize_docx.py và scripts/inspect_publication.py; thư viện Node.js cài bằng npm ci --ignore-scripts.
 
 Mở dashboard bằng python -m streamlit run app/dashboard.py. scripts/capture_demo.mjs chụp ảnh thực bằng Edge; hướng dẫn chi tiết và phiên bản thư viện nằm trong README, requirements.txt và package-lock.json.
 

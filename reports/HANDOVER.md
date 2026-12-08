@@ -7,7 +7,7 @@
 - `app/dashboard.py`: Streamlit, 5 KPI, lọc tuổi/cụm/thể loại, gợi ý theo người dùng hoặc phim thích, giải thích luật và xem kết quả kiểm chứng.
 - `data/processed/`: bảng tích hợp và train/validation/test, chuẩn hóa mô tả, ma trận thưa.
 - `artifacts/`: mô hình và lựa chọn, luật, lịch sử train, cụm, mạng và khóa đánh giá test.
-- `reports/report.docx`, `reports/report.pdf`: 8 chương; PDF 27 trang nội dung, 36 trang tổng gồm phần đầu/tài liệu/phụ lục.
+- `reports/report.docx`, `reports/report.pdf`: 8 chương; PDF 29 trang nội dung, 38 trang tổng gồm phần đầu/tài liệu/phụ lục.
 - `reports/slides.pptx`: 13 slide, đã mở và xuất ảnh bằng PowerPoint.
 - `reports/figures/`: 18 biểu đồ chính; report dùng trên 10 biểu đồ lập trình.
 - `demo/`: 3 ảnh dashboard thật, metadata và kịch bản 5 phút.
@@ -33,3 +33,7 @@
 6. Giữ nguyên thông tin tiêu chí chưa đạt; cải tiến tiếp cần giao thức đánh giá mới vì test hiện tại đã được xem.
 
 DOCX có mục lục/danh mục bằng field với kết quả cache từ số trang PDF chuẩn. Word có thể phân trang khác theo máy; kiểm tra lại khi chỉnh DOCX. PDF là bản phân trang đã kiểm chứng. Tài liệu hiện là bản nháp tham khảo, không phải xác nhận đủ điều kiện nộp học phần.
+
+## Bản báo cáo cập nhật theo yêu cầu mới
+
+Bổ sung mục 4.5 về hàm xếp hạng và fallback, mục 5.5 về nguyên lý mô hình; diễn giải 5 luật từ số đếm thực, ví dụ dự đoán sai, chân dung cụm và các phim trung tâm. PDF đã kiểm tra đủ 8 chương, mục lục, hình/bảng, không có trang trắng hoặc chữ vượt mép trang. Thông tin thành viên còn trống; toàn bộ số liệu đánh giá và dấu vân tay test giữ nguyên.

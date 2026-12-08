@@ -2,7 +2,7 @@
 
 Demo **PT10: Phân tích hành vi xem phim và gợi ý dựa trên luật kết hợp**, xây dựng bằng Python và Streamlit trên MovieLens 1M.
 
-Ứng dụng cho phép khám phá nhóm khán giả, chọn phim yêu thích và nhận gợi ý có giải thích bằng luật kết hợp. Phạm vi hiện tại của dự án tập trung vào **demo chạy trên máy cá nhân**.
+Ứng dụng cho phép khám phá nhóm khán giả, chọn phim yêu thích và nhận gợi ý có giải thích bằng luật kết hợp. Dự án có **demo chạy trên máy cá nhân** và báo cáo phân tích kết quả thực nghiệm.
 
 ![Giao diện tổng quan CineScope](demo/01_dashboard_overview.png)
 
@@ -76,6 +76,16 @@ Có thể dùng lệnh Streamlit ở phần trên. Khi chạy trực tiếp tron
 Bộ lọc nhóm xác định phạm vi thống kê; danh sách gợi ý dành cho người dùng hoặc tập phim đang chọn. KPI số luật ghi rõ phạm vi toàn mô hình.
 
 Kịch bản 5 phút và các ảnh thao tác: **[demo/README.md](demo/README.md)**.
+
+## Báo cáo
+
+Bản báo cáo cập nhật từ kết quả thực nghiệm của dự án, gồm 8 chương theo CRISP-DM, hình/bảng, tài liệu tham khảo và phụ lục:
+
+- [Báo cáo PDF](reports/report.pdf)
+- [Báo cáo Word](reports/report.docx)
+- [Nội dung có thể xem trên GitHub](reports/report.md)
+
+Thông tin lớp, nhóm và thành viên chưa được cung cấp nên giữ trống. Bản báo cáo khai báo hỗ trợ AI tại phụ lục; các kết quả chưa vượt baseline được trình bày đầy đủ.
 
 ## Công nghệ và phương pháp
 
