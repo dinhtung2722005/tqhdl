@@ -1,0 +1,2 @@
+﻿pair,chi2,p_value,dof,cramers_v,expected_cells_below_5,users
+gender_vs_occupation_active_train_users,440.8994618810368,6.4259495898802355e-81,20,0.3008883022099459,1,4870

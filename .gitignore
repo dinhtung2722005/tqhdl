@@ -21,3 +21,18 @@ reports/*.pptx
 !.env.example
 *.pem
 *.key
+
+node_modules/
+deliverables/
+*.log
+
+# Completed reference documents are versioned; temporary render inputs and previews stay local.
+!reports/report.docx
+!reports/report.pdf
+!reports/slides.pptx
+reports/*.input.json
+reports/slides_preview/
+~$*
+
+reports/figures/demo_*
+reports/tables/demo_*

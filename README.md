@@ -1,34 +1,34 @@
-# PT10 — Phân tích hành vi xem phim và gợi ý bằng luật kết hợp
+# CineScope — PT10: Phân tích hành vi xem phim và gợi ý bằng luật kết hợp
 
-Dự án tại `F:\tqhdl`. Xem `PLAN.md` để biết yêu cầu môn học và kế hoạch đầy đủ.
+Dự án MovieLens 1M theo CRISP-DM tại `F:\tqhdl`. Pipeline, thực nghiệm và dashboard đã triển khai; DOCX/PDF/slide là **bản tham khảo kỹ thuật có hỗ trợ AI**, cần nhóm kiểm chứng trước khi nộp. Xem `PLAN.md`, `reports/AI_USAGE.md` và `reports/HANDOVER.md`.
 
-## Phạm vi đã triển khai
-
-- Bước 2: môi trường Python, thư viện và khung thư mục.
-- Bước 3: tải MovieLens 1M có kiểm tra SHA-256 bản gốc; khảo sát ba bảng; xuất báo cáo sức khỏe, từ điển dữ liệu, thống kê và biểu đồ.
-- Chưa thực hiện làm sạch để huấn luyện, chia tập, SVD, luật kết hợp, phân lớp, phân cụm hoặc dashboard.
-- Kết quả khám phá dùng toàn bộ dữ liệu và chỉ phục vụ mô tả. Không dùng trực tiếp thống kê này làm đặc trưng cho mô hình; các bước sau phải chia tập trước tiền xử lý có học.
-
-## Chạy trên máy hiện tại
-
-Mở PowerShell tại thư mục dự án. Gọi trực tiếp Python trong `.venv` để không cần thay đổi execution policy hoặc kích hoạt môi trường:
+## Chạy dashboard
 
 ```powershell
 Set-Location 'F:\tqhdl'
-.\.venv\Scripts\python.exe scripts\check_environment.py
-.\.venv\Scripts\python.exe scripts\download_data.py
-.\.venv\Scripts\python.exe scripts\run_eda.py
-.\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe scripts\verify_step23.py
+.\.venv\Scripts\python.exe -m streamlit run app\dashboard.py
 ```
 
-Mở `reports\eda_report.html` để xem báo cáo cùng biểu đồ, hoặc notebook `notebooks\01_data_understanding.ipynb` trong VS Code, chọn interpreter `.venv`.
+Mở http://127.0.0.1:8501. Dashboard dùng artifacts đã tính, không huấn luyện khi mở; có bộ lọc nhóm tuổi/cụm/thể loại, hai chế độ gợi ý, luật giải thích và tab kiểm chứng. Nếu chưa có artifacts, chạy pipeline bên dưới trước.
 
-Nếu dữ liệu đã tải và có manifest, lần chạy sau chỉ kiểm tra tệp cục bộ. Dùng `--refresh` để đối chiếu và tải lại từ nguồn khi thực sự cần.
+## Kết quả đã ghi nhận
 
-## Tạo lại môi trường trên máy khác
+| Nội dung | Kết quả |
+|---|---|
+| Dữ liệu gốc | 1.000.209 đánh giá; 6.040 người dùng; 3.883 phim trong danh mục |
+| Chia thời gian | Train 700.148; validation 150.029; test 150.032; không chia nhóm timestamp |
+| Apriori | 4.012 luật; support 0,08; confidence 0,60; lift ≥1,05; tập mục/số đếm khớp thư viện |
+| Phân lớp chọn bằng CV | Logistic; test ROC-AUC 0,7306; F1 0,7478; threshold 0,35 từ validation |
+| Phân cụm | K-means k=2; silhouette 0,1550; 4.807 người dùng đủ 5 phim thích |
+| Đồ thị | 109 phim, 363 cạnh có hướng từ luật đơn |
+| Gợi ý test | Recall@10 luật 0,05143; phổ biến 0,05187 — **chưa vượt baseline** |
+| Tài liệu | PDF 27 trang nội dung / 36 trang tổng; DOCX; 13 slide; 18 biểu đồ chính và ảnh demo |
 
-Cài Python 3.12 từ python.org hoặc một nguồn được máy cho phép. Trên máy hiện tại, bản phân phối do uv tự tải bị Windows Application Control chặn, nên đã dùng bộ cài Python Software Foundation có chữ ký hợp lệ. Không cần tắt chính sách bảo vệ.
+Số liệu chi tiết: `reports/final_evaluation.json`, `reports/tables/`. Test đã được đọc để đánh giá, không dùng để tiếp tục chỉnh cấu hình. Không suy ra quan hệ nhân quả hoặc tác động kinh doanh từ các kết quả offline.
+
+## Tạo môi trường
+
+Python đã kiểm chứng: 3.12.10; thư viện chốt trong `requirements.txt`. Có thể dùng Python 3.12 khác tương thích, nhưng cần chạy kiểm tra khi thay môi trường.
 
 ```powershell
 python -m venv .venv
@@ -36,30 +36,74 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\check_environment.py
 ```
 
-`requirements.in` chứa các phụ thuộc trực tiếp được chọn để tương thích trên máy hiện tại; `requirements.txt` chốt toàn bộ môi trường đã kiểm chứng. Tệp `.python-version` ghi phiên bản đã chạy. Với uv đã có sẵn, có thể thay lệnh cài bằng `uv pip install --python .venv\Scripts\python.exe -r requirements.txt`.
+Trên máy hiện tại, bản Python do uv tải bị Application Control chặn; môi trường dùng bộ cài có chữ ký Python Software Foundation. Không cần tắt chính sách Windows. Có thể dùng uv để cài vào môi trường có sẵn: `uv pip install --python .venv\Scripts\python.exe -r requirements.txt`.
 
-Script tải dùng `truststore` để xác thực HTTPS bằng kho chứng chỉ hệ thống; không bỏ qua kiểm tra chứng chỉ.
+## Chạy lại dữ liệu và mô hình
 
-## Đầu ra bước 3
+```powershell
+.\.venv\Scripts\python.exe scripts\download_data.py
+.\.venv\Scripts\python.exe scripts\run_eda.py
+.\.venv\Scripts\python.exe scripts\run_pipeline.py
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe scripts\verify_delivery.py
+```
+
+Chạy từng phần bằng `--stage prepare`, `classify`, `rules`, `cluster`, `evaluate`.
+
+- `prepare`: kiểm tra nguồn, ghép bảng không nhân dòng, chia thời gian, chuẩn hóa mô tả, thí nghiệm thiếu mô phỏng riêng, ma trận thưa và SVD.
+- `classify`: 3-fold thời gian; fit tiền xử lý từng fold; Bernoulli NB viết từ đầu và logistic; chọn tham số trên train, ngưỡng trên validation.
+- `rules`: Apriori viết từ đầu, đối chiếu mlxtend, khảo sát ngưỡng và Recall@10 validation; xếp hạng có giải thích, fallback phổ biến.
+- `cluster`: K-means/phân cấp, elbow/silhouette, chân dung cụm; đồ thị luật và PageRank.
+- `evaluate`: khóa lựa chọn rồi đánh giá test. Nếu cấu hình chốt không đổi, dùng bản đánh giá đã lưu. Nếu đã xem test rồi thay quyết định, phải lưu thí nghiệm và công khai giao thức mới; script không âm thầm ghi đè đánh giá.
+
+Đặc trưng lịch sử train chỉ dùng thời điểm **nhỏ hơn** timestamp hiện tại; hàng cùng timestamp không nhìn thấy nhau. Validation/test dùng thống kê train đóng băng. Không gán nhãn âm cho cặp chưa đánh giá. Toàn bộ dữ liệu chỉ được dùng trong các biểu đồ EDA được gắn nhãn mô tả.
+
+## Demo thay tham số
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_pipeline.py --stage rules --support 0.1
+.\.venv\Scripts\python.exe scripts\run_pipeline.py --stage cluster --clusters 3
+```
+
+Đầu ra demo được ghi riêng với tiền tố `demo_`; không thay bộ chọn chính hoặc test. Xem `demo/README.md` cho kịch bản 5 phút và câu hỏi vấn đáp.
+
+## Tạo tài liệu và ảnh demo
+
+Node.js 20+ và Microsoft Edge. DOCX/PPTX được tạo bằng PaperJSX từ JSON; PDF dùng Edge từ cùng nội dung HTML để hỗ trợ tiếng Việt. Không cần license PaperJSX Pro. PowerPoint chỉ cần cho bước xuất ảnh xem trước slide tùy chọn.
+
+```powershell
+npm.cmd ci --ignore-scripts
+# Khởi động dashboard trước khi chụp.
+npm.cmd run screenshots
+.\.venv\Scripts\python.exe scripts\build_publication.py
+npm.cmd run documents
+node scripts\export_report_pdf.mjs
+.\.venv\Scripts\python.exe scripts\finalize_docx.py
+.\.venv\Scripts\python.exe scripts\inspect_publication.py
+.\.venv\Scripts\python.exe scripts\package_submission.py
+```
+
+Trên máy không có Edge, cần cài một Chromium được Playwright hỗ trợ và điều chỉnh `channel` trong hai script trình duyệt. Không bỏ qua kiểm tra TLS. DOCX có mục lục/danh mục dạng field và kết quả cache; số trang cache theo PDF chuẩn. Word có thể phân trang khác do phiên bản và thiết lập máy in; cần kiểm tra khi chỉnh bản Word.
+
+`project_info.json` giữ tên lớp, nhóm, thành viên và ngày thi. Khi chưa điền, gói bàn giao mang tên `PT10_DRAFT_review_bundle.zip`; script không tạo tên/MSSV/chữ ký giả.
+
+## Tệp chính
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `data/raw/ml-1m/` | Ba bảng gốc và README của GroupLens |
-| `data/raw/source_manifest.json` | URL thực tải, thời điểm UTC, SHA-256 đã chốt, hash từng tệp và MD5 tính cục bộ |
-| `reports/environment.json` | Python, thư viện, kiểm tra imports |
-| `reports/data_quality.json` | Kết quả kiểm tra có cấu trúc |
-| `reports/eda_report.html` | Báo cáo khảo sát độc lập, nhúng biểu đồ để dễ mở/chia sẻ |
-| `reports/eda_report.md` | Bản văn bản cùng số liệu và liên kết hình |
-| `reports/tables/` | Từ điển dữ liệu, chất lượng cột, thống kê, phân bố và bảng nguồn cho hình |
-| `reports/figures/` | Biểu đồ PNG dùng trong báo cáo |
-| `notebooks/01_data_understanding.ipynb` | Notebook chạy lại khảo sát và xem số mẫu, bảng, hình |
+| `data/raw/` | Tệp gốc và manifest; không đưa vào Git, trừ hướng dẫn tải |
+| `data/processed/` | Bảng tích hợp, chia tập, chuẩn hóa, ma trận thưa |
+| `artifacts/` | Mô hình, bộ luật, cụm, mạng, lịch sử train và khóa đánh giá; không đưa vào Git |
+| `reports/report.pdf`, `report.docx`, `slides.pptx` | Bộ tài liệu tham khảo |
+| `reports/project_report.spec.json`, `slides.spec.json` | Nội dung JSON nguồn |
+| `reports/tables/`, `reports/figures/` | Bảng số liệu và biểu đồ có thể kiểm tra |
+| `notebooks/01_data_understanding.ipynb` | Khám phá dữ liệu |
+| `notebooks/02_pipeline_demo.ipynb` | Kiểm tra kết quả và demo thực nghiệm |
+| `demo/` | Ảnh thật, kịch bản và metadata trình duyệt |
+| `deliverables/` | ZIP xem xét cục bộ; không đưa vào Git |
 
-Mọi số liệu báo cáo được tính lại từ tệp gốc; không chỉnh tay. Kết quả kiểm tra bất thường quan trọng khiến `run_eda.py` trả mã thoát 2 sau khi vẫn ghi báo cáo để xem xét. Những cảnh báo như mã vùng không theo mẫu ZIP Mỹ không tự động dẫn đến xóa dữ liệu.
+## Nguồn, giấy phép và tác giả
 
-## Nguồn và diễn giải
+MovieLens 1M: https://grouplens.org/datasets/movielens/1m/. Trích dẫn Harper & Konstan (2015), https://doi.org/10.1145/2827872. Đọc README gốc; không mặc định dữ liệu là CC0/MIT và không phân phối lại dữ liệu gốc khi chưa có phép. Script dùng SHA-256 đã chốt từ danh mục TensorFlow Datasets; nếu cần dùng bản sao GitHub cố định theo commit, manifest ghi rõ URL thực tế.
 
-Dữ liệu đánh giá không phải nhật ký xem phim đầy đủ. Mã tuổi là nhóm tuổi; nghề nghiệp là mã định danh; một phim có thể thuộc nhiều thể loại. Tỷ lệ thích được tính từ các đánh giá quan sát được, không phải từ tất cả cặp người dùng–phim.
-
-Các bảng thể loại có thể tính một phim ở nhiều nhóm; số đánh giá giữa các nhóm thể loại không được cộng để suy ra tổng lượt đánh giá. Những phần thảo luận học thuật và khuyến nghị cuối cùng cần nhóm tự diễn giải từ kết quả.
-
-Xem `data/raw/README.md` về điều kiện sử dụng và trích dẫn; không đưa dữ liệu gốc vào kho công khai. Xem `reports/AI_USAGE.md` để ghi nhận phạm vi hỗ trợ công cụ theo mục 3.5 của tài liệu học phần.
+Mục 3.5 của hướng dẫn học phần không cho AI sinh toàn bộ phần tự lập trình hoặc diễn giải. Dự án này là bản tham khảo có hỗ trợ AI; việc thuật toán không gọi thư viện ở phần lõi không chứng minh sinh viên tự viết. Nhóm cần tự thực hiện/kiểm chứng, hoàn thiện diễn giải và xác nhận cách sử dụng với giảng viên trước khi nộp. Không gán tác giả hoặc đóng góp giả.

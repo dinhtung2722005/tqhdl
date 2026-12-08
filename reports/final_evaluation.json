@@ -1,0 +1,115 @@
+{
+  "selection_fingerprint": "b8febd9d2eff1064da113140bde06279056b3c3a8576c869bb6485acaf15e003",
+  "fit_scope": "train only; selections by time CV/validation; one held-out test",
+  "test_rows": 150032,
+  "classifier_selected": "logistic",
+  "classification": [
+    {
+      "model": "logistic",
+      "threshold": 0.35,
+      "accuracy": 0.6600191959048737,
+      "precision": 0.63491597132448,
+      "recall": 0.9095992880507985,
+      "f1": 0.7478321913406302,
+      "roc_auc": 0.730638327972961,
+      "average_precision": 0.7484593388128766
+    },
+    {
+      "model": "bernoulli_nb",
+      "threshold": 0.25,
+      "accuracy": 0.6579329742988163,
+      "precision": 0.6652751383739888,
+      "recall": 0.7704444872041563,
+      "f1": 0.7140078796761197,
+      "roc_auc": 0.7071648976354364,
+      "average_precision": 0.7313186194312304
+    },
+    {
+      "model": "baseline",
+      "threshold": 0.5,
+      "accuracy": 0.5542284312679961,
+      "precision": 0.5542284312679961,
+      "recall": 1.0,
+      "f1": 0.7131878688074653,
+      "roc_auc": 0.5,
+      "average_precision": 0.5542284312679961
+    }
+  ],
+  "confusion_matrix": [
+    [
+      23389,
+      43491
+    ],
+    [
+      7517,
+      75635
+    ]
+  ],
+  "recommendation": [
+    {
+      "strategy": "rules",
+      "k": 10,
+      "eligible_users": 1486,
+      "users_without_relevant": 26,
+      "cold_users": 561,
+      "outside_catalog_positives": 61,
+      "relevant_positives": 83091,
+      "precision_at_k": 0.21978465679676987,
+      "recall_at_k": 0.05143151048385116,
+      "catalog_coverage": 0.03330580787228186,
+      "rule_slot_fraction": 0.49064602960969045
+    },
+    {
+      "strategy": "popularity",
+      "k": 10,
+      "eligible_users": 1486,
+      "users_without_relevant": 26,
+      "cold_users": 561,
+      "outside_catalog_positives": 61,
+      "relevant_positives": 83091,
+      "precision_at_k": 0.21985195154777926,
+      "recall_at_k": 0.05186521186954959,
+      "catalog_coverage": 0.03330580787228186,
+      "rule_slot_fraction": 0.0
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "Test ROC-AUC >= target",
+      "target": 0.65,
+      "actual": 0.730638327972961,
+      "passed": true
+    },
+    {
+      "criterion": "ROC-AUC gain over baseline",
+      "target": 0.05,
+      "actual": 0.23063832797296102,
+      "passed": true
+    },
+    {
+      "criterion": "At least 5 association rules",
+      "target": 5,
+      "actual": 4012,
+      "passed": true
+    },
+    {
+      "criterion": "Positive cluster silhouette",
+      "target": 0.0,
+      "actual": 0.15495155191537754,
+      "passed": true
+    },
+    {
+      "criterion": "Recall@10 exceeds popularity baseline",
+      "target": 0.0,
+      "actual": -0.00043370138569843314,
+      "passed": false
+    }
+  ],
+  "limitations": [
+    "Observed ratings only; unrated is unknown",
+    "Rule mining restricted to top 120 training-liked movies",
+    "Some users/movies have no training history",
+    "Offline relevance is incomplete",
+    "AUC/F1 do not demonstrate causal impact"
+  ]
+}

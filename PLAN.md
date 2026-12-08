@@ -1,6 +1,6 @@
 # Kế hoạch dự án PT10 — Phân tích hành vi xem phim và gợi ý dựa trên luật kết hợp
 
-- Trạng thái: đã hoàn thành bước 2 (môi trường, khung dự án) và bước 3 (tải, khảo sát dữ liệu); chưa triển khai xử lý để huấn luyện hoặc mô hình.
+- Trạng thái: đã triển khai các bước kỹ thuật 2–12; có pipeline, dashboard và bộ tham khảo DOCX/PDF/slide. Còn thông tin nhóm, xác nhận học thuật, diễn tập và nộp chính thức.
 - Thư mục dự án: `F:\tqhdl`.
 - Tài liệu căn cứ: `C:\Users\Dinh Tung 2255\Downloads\BaoCaoChuyenDe_004759_PhanTichTrucQuanHoaDuLieu.pdf`.
 - Phạm vi đối chiếu: mục 3 (trang 3–5), PT10 (trang 11), mục 5 (trang 12–13), mục 6–8 (trang 13–16).
@@ -13,7 +13,7 @@
 |---|---|---|
 | 2. Môi trường và khung dự án | Hoàn thành | Python 3.12.10, `.venv`, thư viện, requirements đã chốt, cấu hình, README, khung thư mục |
 | 3. Tải và khảo sát MovieLens 1M | Hoàn thành | Dữ liệu có SHA-256 khớp bản gốc, audit, từ điển dữ liệu, thống kê, 7 biểu đồ, báo cáo HTML/Markdown, notebook |
-| 4 trở đi | Chưa thực hiện | Làm sạch cho mô hình, chia tập, đặc trưng/SVD, luật, phân lớp, phân cụm, đồ thị và dashboard |
+| 4–12 | Hoàn thành phần kỹ thuật và bản tham khảo | Xử lý/chia tập, SVD, luật/gợi ý, phân lớp, phân cụm/đồ thị, dashboard, báo cáo/slide và gói xem xét; phần nhóm tự thực hiện/xác nhận vẫn chờ |
 
 - Dữ liệu thực tế: 1.000.209 đánh giá; 6.040 người dùng; 3.883 phim trong danh mục; 3.706 phim có đánh giá; 177 phim chưa có đánh giá.
 - Không có ô thiếu sau phân tích cú pháp, không có cặp người dùng–phim trùng, khóa tham chiếu hợp lệ; ghép thử không làm tăng số đánh giá.
@@ -22,7 +22,22 @@
 - Đã kiểm tra imports, tính tương thích thư viện, 6 kiểm tra tự động và đối chiếu tổng số/hash/notebook/7 hình nhúng trong báo cáo.
 - Khảo sát dùng toàn bộ dữ liệu chỉ để mô tả D2; chưa chia tập hoặc fit mô hình, không tái sử dụng thống kê toàn bộ làm đặc trưng dự đoán.
 - Xem kết quả: `reports/eda_report.html`, `reports/eda_report.md`, `reports/data_quality.json`, `reports/tables/`, `reports/figures/`.
-- Chưa hoàn thành toàn bộ G1: câu hỏi nghiệp vụ chi tiết, tiêu chí thành công và phân công thực tế vẫn cần nhóm chốt.
+- Câu hỏi nghiệp vụ và tiêu chí định lượng đã có trong bản tham khảo; phân công thực tế, lớp/nhóm và thành viên vẫn cần bổ sung.
+
+## Kết quả triển khai bước 4–12 — 08/12/2026
+
+- Đã ghép/kiểm tra 1.000.209 dòng, không loại hay điền dữ liệu gốc. Tập train/validation/test: 700.148 / 150.029 / 150.032 dòng, không tách nhóm timestamp.
+- Đặc trưng train dùng lịch sử trước timestamp hiện tại; validation/test đóng băng train. SVD 64 thành phần giữ 37,33% phương sai ma trận thích train.
+- Apriori tham khảo viết từ đầu khớp số đếm/tập mục với mlxtend; chọn 4.012 luật (support 0,08; confidence 0,60; lift ≥1,05), có đủ lift/Kulczynski/IR.
+- Bernoulli NB tham khảo chênh xác suất thư viện khoảng 7,44e-15. Logistic chọn bằng 3-fold thời gian có test AUC 0,7306, F1 0,7478; threshold 0,35 chọn trên validation.
+- So sánh K-means/phân cấp k=2…6; chọn K-means k=2, silhouette 0,1550 trên 4.807 người dùng đủ lịch sử. Đồ thị 109 nút/363 cạnh có hướng; PageRank tính trên mạng đầy đủ.
+- Gợi ý có luật giải thích, loại phim đã đánh giá và fallback. Recall@10 luật 0,05143 so với phổ biến 0,05187: tiêu chí vượt baseline chưa đạt; giữ nguyên kết quả test.
+- Dashboard localhost, 5 KPI, bộ lọc và 2 chế độ gợi ý; kiểm tra trình duyệt không có lỗi JavaScript. Demo đổi support/số cụm ghi riêng, không thay bộ kết quả chốt.
+- Có 18 biểu đồ chính, 2 notebook, báo cáo 8 chương (PDF 27 trang nội dung/36 trang tổng), DOCX có 3 mục lục/danh mục dạng field, 13 slide và 3 ảnh demo thật.
+- 17 kiểm tra thuật toán/rò rỉ/dashboard đạt; kiểm tra riêng nguồn, 1.000.209 dòng sau xử lý, số trang, tiếng Việt, thư viện và artifacts. Xem `reports/delivery_verification.json`.
+- `deliverables/PT10_DRAFT_review_bundle.zip` là gói xem xét cục bộ, chưa dùng tên nộp chính thức vì chưa có lớp/nhóm.
+- Đây là bản tham khảo có hỗ trợ AI, không xác nhận sinh viên đã tự thực hiện phần bắt buộc. Cần nhóm tự thực hiện/kiểm chứng và xác nhận theo mục 3.5; xem `reports/AI_USAGE.md` và `reports/HANDOVER.md`.
+- Còn: thông tin nhóm/MSSV/đóng góp/chữ ký; xác nhận mô phỏng xử lý thiếu; diễn tập với thành viên; lịch nộp và nộp chính thức. Không đánh dấu các việc này đã hoàn thành.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -121,7 +136,7 @@ tqhdl/
   demo/                  # Kịch bản, ảnh, video tối đa 3 phút
 ```
 
-Khung thư mục đã được tạo ở bước 2. Hiện có mã tải/khảo sát, notebook, báo cáo HTML/Markdown, bảng CSV và hình PNG; các sản phẩm mô hình, dashboard và báo cáo cuối DOCX/PDF/PPTX chưa được triển khai.
+Các thư mục, pipeline, mô hình, dashboard và tài liệu tham khảo DOCX/PDF/PPTX đã được tạo. Dữ liệu gốc/đã xử lý và artifacts được giữ cục bộ; bộ nộp chính thức còn phụ thuộc thông tin nhóm và xác nhận học thuật.
 
 ## 4. Thiết kế dữ liệu và phòng tránh rò rỉ
 
@@ -243,15 +258,15 @@ Tất cả chỉ số phải thống nhất với phiên bản artifacts. Nếu 
 
 ### 6.2. Khả năng nghiệm thu demo
 
-- [ ] Mở dashboard được theo README; không cần huấn luyện lại toàn bộ khi mở.
-- [ ] KPI và bộ lọc hoạt động, biểu đồ phản ánh đúng phạm vi.
-- [ ] Chọn người dùng/phim thích và nhận danh sách gợi ý thực từ artifacts.
-- [ ] Xem được luật và lý do cho một phim được gợi ý.
-- [ ] Không gợi ý lại phim đã đánh giá khi có lịch sử đầu vào.
-- [ ] Có trạng thái rõ khi không có luật, không có kết quả hoặc người dùng ít lịch sử.
-- [ ] Xem được chân dung một cụm và quan hệ của một phim.
-- [ ] Có notebook/script để đổi support hoặc số cụm và chạy lại khi giảng viên yêu cầu.
-- [ ] Ghi rõ khi chạy trên mẫu phục vụ demo; không dùng kết quả mẫu thay cho số liệu toàn bộ trong báo cáo.
+- [x] Mở dashboard được theo README; không cần huấn luyện lại toàn bộ khi mở.
+- [x] KPI và bộ lọc hoạt động, biểu đồ phản ánh đúng phạm vi.
+- [x] Chọn người dùng/phim thích và nhận danh sách gợi ý thực từ artifacts.
+- [x] Xem được luật và lý do cho một phim được gợi ý.
+- [x] Không gợi ý lại phim đã đánh giá khi có lịch sử đầu vào.
+- [x] Có trạng thái rõ khi không có luật, không có kết quả hoặc người dùng ít lịch sử.
+- [x] Xem được chân dung một cụm và quan hệ của một phim.
+- [x] Có notebook/script để đổi support hoặc số cụm và chạy lại khi giảng viên yêu cầu.
+- [x] Ghi rõ khi chạy trên mẫu phục vụ demo; không dùng kết quả mẫu thay cho số liệu toàn bộ trong báo cáo.
 
 ### 6.3. Kịch bản 5 phút đề xuất
 
@@ -372,21 +387,21 @@ Mọi người cùng rà soát báo cáo, demo và các phát hiện chính. N�
 
 ## 10. Checklist bàn giao
 
-- [ ] Báo cáo DOCX và PDF 25–35 trang nội dung, đủ 8 chương.
-- [ ] Ít nhất 3 câu hỏi nghiệp vụ được trả lời bằng số liệu; tiêu chí D1 có đánh giá đạt/chưa đạt.
-- [ ] Sức khỏe dữ liệu trước/sau; quyết định xử lý có lý do và lượng ảnh hưởng.
-- [ ] Apriori/FP-growth tự cài, đối chiếu thư viện; ít nhất 5 luật được diễn giải; đầy đủ độ đo.
-- [ ] Ít nhất 2 phương pháp phân lớp khác họ; ít nhất 1 tự cài; baseline, CV, metrics và phân tích lỗi.
-- [ ] Ít nhất 2 thuật toán phân cụm; chuẩn hóa, elbow/silhouette và chân dung cụm.
-- [ ] Đồ thị phim, độ trung tâm và phát hiện có ý nghĩa.
-- [ ] Ít nhất 10 biểu đồ lập trình, tiêu đề và diễn giải theo quy định.
-- [ ] Dashboard một màn hình có 3–5 KPI, bộ lọc và gợi ý hoạt động.
-- [ ] Notebook/script sẵn sàng chạy lại đoạn mã, đổi support hoặc số cụm theo yêu cầu.
-- [ ] Source chạy đầu cuối, README, requirements và cấu hình tái lập.
-- [ ] Dữ liệu gốc hoặc phương án tải theo quy định và giấy phép; dữ liệu đã xử lý.
-- [ ] Mã dashboard và ảnh chụp hoặc video không quá 3 phút.
+- [x] Báo cáo DOCX và PDF 25–35 trang nội dung, đủ 8 chương.
+- [x] Ít nhất 3 câu hỏi nghiệp vụ được trả lời bằng số liệu; tiêu chí D1 có đánh giá đạt/chưa đạt.
+- [x] Sức khỏe dữ liệu trước/sau; quyết định xử lý có lý do và lượng ảnh hưởng.
+- [ ] Apriori/FP-growth tự cài theo yêu cầu tác giả của học phần: có mã/bản diễn giải tham khảo và đối chiếu kỹ thuật; chờ nhóm tự thực hiện/kiểm chứng theo mục 3.5.
+- [ ] Hai họ phân lớp, baseline/CV/metrics/lỗi đã có; phần nhóm tự cài theo quy định AI cần nhóm tự thực hiện/kiểm chứng.
+- [x] Ít nhất 2 thuật toán phân cụm; chuẩn hóa, elbow/silhouette và chân dung cụm.
+- [x] Đồ thị phim, độ trung tâm và phát hiện có ý nghĩa.
+- [x] Ít nhất 10 biểu đồ lập trình, tiêu đề và diễn giải theo quy định.
+- [x] Dashboard một màn hình có 3–5 KPI, bộ lọc và gợi ý hoạt động.
+- [x] Notebook/script sẵn sàng chạy lại đoạn mã, đổi support hoặc số cụm theo yêu cầu.
+- [x] Source chạy đầu cuối, README, requirements và cấu hình tái lập.
+- [x] Dữ liệu gốc hoặc phương án tải theo quy định và giấy phép; dữ liệu đã xử lý.
+- [x] Mã dashboard và ảnh chụp hoặc video không quá 3 phút.
 - [ ] Slide không quá 15 trang; bảng phân công, đánh giá đóng góp theo yêu cầu.
-- [ ] Trích dẫn đầy đủ; khai báo sử dụng AI.
+- [x] Trích dẫn đầy đủ; khai báo sử dụng AI.
 - [ ] Diễn tập 15 phút trình bày + 5 phút demo; mọi thành viên chuẩn bị vấn đáp.
 - [ ] Đóng gói `BCCD_004759_<Lớp>_Nhom<XX>_PT10.zip`, kiểm tra trên môi trường sạch.
 - [ ] Nộp chậm nhất 7 ngày trước buổi thi; điền ngày cụ thể khi có lịch.

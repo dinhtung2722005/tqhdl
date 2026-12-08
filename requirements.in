@@ -14,3 +14,8 @@ ipykernel==6.29.5
 nbformat==5.10.4
 pytest==8.3.5
 truststore>=0.10,<1
+
+pypdf>=5,<7
+PyMuPDF==1.25.5
+joblib>=1.4,<2
+threadpoolctl>=3.5,<4

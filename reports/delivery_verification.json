@@ -1,0 +1,18 @@
+{
+  "technical_delivery_verified": true,
+  "main_figures": 18,
+  "pdf_content_pages": 27,
+  "processed_rows_verified": 1000209,
+  "processed_missing_cells": 0,
+  "slides": 13,
+  "test_fingerprint": "b8febd9d2eff1064da113140bde06279056b3c3a8576c869bb6485acaf15e003",
+  "unmet_quality_criteria": [
+    "Recall@10 exceeds popularity baseline"
+  ],
+  "human_pending": [
+    "Member/class/group details and actual contribution signatures",
+    "Course AI policy: student implementation and interpretation verification",
+    "Instructor review of controlled missingness experiment",
+    "Team rehearsal and actual submission schedule"
+  ]
+}

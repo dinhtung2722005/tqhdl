@@ -1,0 +1,60 @@
+{
+  "raw_rows": 1000209,
+  "integrated_rows": 1000209,
+  "processed_missing_cells": 0,
+  "removed_rows": 0,
+  "imputed_original_cells": 0,
+  "zip_pattern_warnings_retained": 15,
+  "cutoffs": [
+    974862386,
+    976422042
+  ],
+  "split_method": "global_time_groups_70_15_15",
+  "splits": [
+    {
+      "split": "train",
+      "rows": 700148,
+      "percent": 70.00016996447742,
+      "users": 4870,
+      "movies": 3633,
+      "min_timestamp": 956703932,
+      "max_timestamp": 974862386,
+      "liked_percent": 58.25611156498341
+    },
+    {
+      "split": "validation",
+      "rows": 150029,
+      "percent": 14.999765049104738,
+      "users": 1352,
+      "movies": 3426,
+      "min_timestamp": 974862390,
+      "max_timestamp": 976422042,
+      "liked_percent": 56.155809876757154
+    },
+    {
+      "split": "test",
+      "rows": 150032,
+      "percent": 15.000064986417838,
+      "users": 1512,
+      "movies": 3482,
+      "min_timestamp": 976422054,
+      "max_timestamp": 1046454590,
+      "liked_percent": 55.42284312679961
+    }
+  ],
+  "normalization_scope": "train_only_population_for_descriptive_matrix_not_classifier_features",
+  "svd_matrix_shape": [
+    4870,
+    3633
+  ],
+  "svd_nonzero": 407879,
+  "svd_max_components": 64,
+  "svd_explained_variance": 0.3732955753803253,
+  "source_sha256": {
+    "ml-1m/README": "2d5ddce86ccbd247207456165827b4b9ddf27282bca93807d4c763e28414f133",
+    "ml-1m/ratings.dat": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+    "ml-1m/users.dat": "1dc3a95300cb19f7c10e027daf29b8cdf1d908dab65b5edfb45950aa389a10a3",
+    "ml-1m/movies.dat": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9"
+  },
+  "missingness_note": "Simulation is separate; raw data has no missing values. Instructor review still required for the literal course requirement."
+}

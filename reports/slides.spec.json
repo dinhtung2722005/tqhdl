@@ -1,0 +1,119 @@
+{
+  "title": "PT10 — Phân tích hành vi xem phim và gợi ý dựa trên luật kết hợp",
+  "slides": [
+    {
+      "title": "CineScope · Hiểu khán giả, gợi ý có lý do",
+      "bullets": [
+        "PT10 · Học phần 004759",
+        "MovieLens 1M · CRISP-DM",
+        "Bản kỹ thuật có hỗ trợ AI — nhóm kiểm chứng trước khi nộp"
+      ]
+    },
+    {
+      "title": "Bốn câu hỏi dẫn dắt phân tích",
+      "bullets": [
+        "Phim nào thường được thích cùng nhau?",
+        "Có những nhóm khán giả nào?",
+        "Dự đoán đánh giá tích cực được không?",
+        "Phim nào giữ vai trò trung tâm trong mạng?"
+      ]
+    },
+    {
+      "title": "Dữ liệu và chất lượng đầu vào",
+      "bullets": [
+        "1,000,209 đánh giá · 6,040 người dùng · 3,883 phim",
+        "Không có ô thiếu/cặp đánh giá trùng; 177 phim chưa được đánh giá",
+        "Giữ 15 mã vùng cảnh báo; chưa đánh giá vẫn là chưa biết"
+      ],
+      "image": "reports/figures/01_rating_distribution.png"
+    },
+    {
+      "title": "Chia thời gian trước tiền xử lý có học",
+      "bullets": [
+        "Train 700.148 · Validation 150.029 · Test 150.032",
+        "Không tách nhóm timestamp; lịch sử train loại hàng hiện tại",
+        "Validation/test dùng thống kê train đóng băng; chọn tham số bằng 3-fold thời gian"
+      ]
+    },
+    {
+      "title": "Ma trận thưa và SVD",
+      "bullets": [
+        "64 thành phần giữ 37.3% phương sai",
+        "Ô 0 là chưa có tương tác tích cực, không phải nhãn không thích",
+        "SVD fit trên train; không tuyên bố đã cải thiện phân lớp"
+      ],
+      "image": "reports/figures/08_svd_variance.png"
+    },
+    {
+      "title": "Apriori và khảo sát ngưỡng",
+      "bullets": [
+        "4,012 luật · support 0.08 · confidence 0.6",
+        "Top 120 phim thích trong train; tối đa 3 mục",
+        "Tập mục và số đếm khớp mlxtend trên cùng dữ liệu"
+      ],
+      "image": "reports/figures/09_rule_threshold_survey.png"
+    },
+    {
+      "title": "Giải thích một gợi ý bằng luật",
+      "bullets": [
+        "Terminator, The (1984) + Lethal Weapon (1987) → Die Hard (1988)",
+        "Confidence 0.804 · Lift 3.995",
+        "Đọc thêm Kulczynski và IR; quan hệ đồng sở thích không phải nhân quả"
+      ]
+    },
+    {
+      "title": "Phân lớp: so với mô hình cơ sở",
+      "bullets": [
+        "Logistic test AUC 0.7306 · F1 0.7478",
+        "Ngưỡng 0.35 chọn trên validation",
+        "NB viết từ đầu khớp thư viện; công khai hỗ trợ AI"
+      ],
+      "image": "reports/figures/16_roc_pr.png"
+    },
+    {
+      "title": "Nhóm khán giả: chân dung có giới hạn",
+      "bullets": [
+        "K-means k=2 · silhouette 0.155",
+        "Action / Drama và Drama / Comedy là nhãn mô tả từ kết quả",
+        "Người thiếu 5 phim thích không bị gán cụm giả"
+      ],
+      "image": "reports/figures/12_cluster_portraits.png"
+    },
+    {
+      "title": "Đồ thị phim từ luật đơn",
+      "bullets": [
+        "109 nút · 363 cạnh có hướng",
+        "Trọng số lift; PageRank tính trên mạng đầy đủ",
+        "Phim trung tâm không đồng nghĩa phim tốt nhất"
+      ],
+      "image": "reports/figures/14_movie_network.png"
+    },
+    {
+      "title": "Gợi ý theo thời gian: chưa vượt baseline",
+      "bullets": [
+        "Recall@10 luật 0.05143 · Phổ biến 0.05187",
+        "1,486 người đủ điều kiện · 561 cold-start",
+        "Giữ nguyên test; không chỉnh ngưỡng để làm đẹp kết quả"
+      ],
+      "image": "reports/figures/17_recommendation_comparison.png"
+    },
+    {
+      "title": "Demo: lọc → gợi ý → giải thích",
+      "bullets": [
+        "Một màn hình, 5 KPI, bộ lọc tuổi/cụm/thể loại",
+        "Chọn người dùng hoặc phim thích; loại phim đã đánh giá",
+        "Khi không có luật: fallback phổ biến, ghi rõ lý do"
+      ],
+      "image": "demo/01_dashboard_overview.png"
+    },
+    {
+      "title": "Khuyến nghị và việc nhóm cần hoàn thiện",
+      "bullets": [
+        "Dùng luật để giải thích; duy trì baseline và fallback",
+        "Cải tiến trên một đợt dữ liệu đánh giá mới",
+        "Điền thành viên, đóng góp; tự kiểm chứng phần tự lập trình và diễn giải theo mục 3.5",
+        "Mã, cấu hình, bảng, hình và checksum có thể chạy lại"
+      ]
+    }
+  ]
+}

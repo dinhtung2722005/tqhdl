@@ -1,0 +1,10 @@
+{
+  "browser": "Microsoft Edge headless",
+  "viewport": "1600x1050",
+  "screenshots": [
+    "01_dashboard_overview.png",
+    "02_dashboard_filtered.png",
+    "03_dashboard_evidence.png"
+  ],
+  "browser_errors": []
+}

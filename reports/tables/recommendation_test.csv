@@ -1,0 +1,3 @@
+﻿strategy,k,eligible_users,users_without_relevant,cold_users,outside_catalog_positives,relevant_positives,precision_at_k,recall_at_k,catalog_coverage,rule_slot_fraction
+rules,10,1486,26,561,61,83091,0.21978465679676987,0.05143151048385116,0.03330580787228186,0.49064602960969045
+popularity,10,1486,26,561,61,83091,0.21985195154777926,0.05186521186954959,0.03330580787228186,0.0
