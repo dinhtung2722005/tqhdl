@@ -1,111 +1,183 @@
-# CineScope — PT10: Phân tích hành vi xem phim và gợi ý bằng luật kết hợp
+# CineScope — Demo gợi ý phim MovieLens
 
-Dự án MovieLens 1M tại `F:\tqhdl`. **Phạm vi hiện tại: chỉ làm demo.** Dashboard và dữ liệu thực nghiệm đã sẵn sàng. Các tài liệu báo cáo đã có được giữ để tham khảo; không cần điền bìa hoặc thông tin nhóm để dùng demo. Xem kịch bản thao tác tại `demo/README.md`.
+Demo **PT10: Phân tích hành vi xem phim và gợi ý dựa trên luật kết hợp**, xây dựng bằng Python và Streamlit trên MovieLens 1M.
 
-## Chạy dashboard
+Ứng dụng cho phép khám phá nhóm khán giả, chọn phim yêu thích và nhận gợi ý có giải thích bằng luật kết hợp. Phạm vi hiện tại của dự án tập trung vào **demo chạy trên máy cá nhân**.
 
-Nhấp đúp **`run_demo.cmd`**. Nếu dashboard đã chạy, trình duyệt sẽ mở lại phiên hiện có. Hoặc chạy bằng PowerShell:
+![Giao diện tổng quan CineScope](demo/01_dashboard_overview.png)
+
+## Tính năng
+
+- **Tổng quan dữ liệu:** 5 KPI về người dùng, phim, lượt đánh giá, tỷ lệ đánh giá tích cực và số luật.
+- **Lọc khán giả:** theo nhóm tuổi, cụm sở thích và thể loại phim.
+- **Gợi ý Top-K:** chọn người dùng có sẵn hoặc tự chọn các phim yêu thích.
+- **Giải thích gợi ý:** xem phim đầu vào, luật áp dụng và các độ đo support, confidence, lift, Kulczynski, IR.
+- **Xử lý lịch sử:** loại phim đã đánh giá ở chế độ người dùng; dùng phim phổ biến khi không có luật phù hợp.
+- **Khám phá quan hệ:** heatmap sở thích các cụm và mạng phim liên quan.
+- **Kiểm chứng mô hình:** xem kết quả phân lớp, phân cụm và so sánh gợi ý với phương pháp phổ biến.
+
+## Mở demo trên máy đã cài đặt
+
+Tại thư mục dự án, nhấp đúp **[`run_demo.cmd`](run_demo.cmd)**. Nếu dashboard đang chạy, launcher mở lại trang hiện có.
+
+Hoặc chạy trong PowerShell:
 
 ```powershell
 Set-Location 'F:\tqhdl'
 .\.venv\Scripts\python.exe -m streamlit run app\dashboard.py
 ```
 
-Mở http://127.0.0.1:8501. Dashboard dùng artifacts đã tính, không huấn luyện khi mở; có bộ lọc nhóm tuổi/cụm/thể loại, hai chế độ gợi ý, luật giải thích và tab kiểm chứng. Nếu chưa có artifacts, chạy pipeline bên dưới trước.
+Truy cập **http://127.0.0.1:8501**. Dashboard nạp dữ liệu và mô hình đã tính sẵn, không huấn luyện lại khi mở.
 
-## Kết quả đã ghi nhận
+## Cài đặt từ GitHub
 
-| Nội dung | Kết quả |
-|---|---|
-| Dữ liệu gốc | 1.000.209 đánh giá; 6.040 người dùng; 3.883 phim trong danh mục |
-| Chia thời gian | Train 700.148; validation 150.029; test 150.032; không chia nhóm timestamp |
-| Apriori | 4.012 luật; support 0,08; confidence 0,60; lift ≥1,05; tập mục/số đếm khớp thư viện |
-| Phân lớp chọn bằng CV | Logistic; test ROC-AUC 0,7306; F1 0,7478; threshold 0,35 từ validation |
-| Phân cụm | K-means k=2; silhouette 0,1550; 4.807 người dùng đủ 5 phim thích |
-| Đồ thị | 109 phim, 363 cạnh có hướng từ luật đơn |
-| Gợi ý test | Recall@10 luật 0,05143; phổ biến 0,05187 — **chưa vượt baseline** |
-| Tài liệu | PDF 27 trang nội dung / 36 trang tổng; DOCX; 13 slide; 18 biểu đồ chính và ảnh demo |
+### 1. Clone và tạo môi trường
 
-Số liệu chi tiết: `reports/final_evaluation.json`, `reports/tables/`. Test đã được đọc để đánh giá, không dùng để tiếp tục chỉnh cấu hình. Không suy ra quan hệ nhân quả hoặc tác động kinh doanh từ các kết quả offline.
-
-## Tạo môi trường
-
-Python đã kiểm chứng: 3.12.10; thư viện chốt trong `requirements.txt`. Có thể dùng Python 3.12 khác tương thích, nhưng cần chạy kiểm tra khi thay môi trường.
+Cần Git và Python 3.12. Môi trường đã kiểm chứng dùng **Python 3.12.10**. Các lệnh dưới đây dành cho Windows PowerShell; chạy từ thư mục bạn muốn lưu dự án.
 
 ```powershell
-python -m venv .venv
+git clone https://github.com/dinhtung2722005/tqhdl.git
+Set-Location tqhdl
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts\check_environment.py
 ```
 
-Trên máy hiện tại, bản Python do uv tải bị Application Control chặn; môi trường dùng bộ cài có chữ ký Python Software Foundation. Không cần tắt chính sách Windows. Có thể dùng uv để cài vào môi trường có sẵn: `uv pip install --python .venv\Scripts\python.exe -r requirements.txt`.
+Nếu máy không có lệnh `py`, dùng `python -m venv .venv` với Python 3.12. Các lệnh gọi trực tiếp Python trong `.venv`, không cần kích hoạt môi trường bằng `Activate.ps1`.
 
-## Chạy lại dữ liệu và mô hình
+### 2. Tải dữ liệu và tạo mô hình
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\download_data.py
-.\.venv\Scripts\python.exe scripts\run_eda.py
 .\.venv\Scripts\python.exe scripts\run_pipeline.py
-.\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe scripts\verify_delivery.py
 ```
 
-Chạy từng phần bằng `--stage prepare`, `classify`, `rules`, `cluster`, `evaluate`.
+**Cần thực hiện bước này khi clone mới.** Dữ liệu gốc, dữ liệu đã xử lý, mô hình và bộ luật không được đưa vào Git. Script tải dữ liệu kiểm tra SHA-256 và ghi nguồn tải thực tế vào `data/raw/source_manifest.json`.
 
-- `prepare`: kiểm tra nguồn, ghép bảng không nhân dòng, chia thời gian, chuẩn hóa mô tả, thí nghiệm thiếu mô phỏng riêng, ma trận thưa và SVD.
-- `classify`: 3-fold thời gian; fit tiền xử lý từng fold; Bernoulli NB viết từ đầu và logistic; chọn tham số trên train, ngưỡng trên validation.
-- `rules`: Apriori viết từ đầu, đối chiếu mlxtend, khảo sát ngưỡng và Recall@10 validation; xếp hạng có giải thích, fallback phổ biến.
-- `cluster`: K-means/phân cấp, elbow/silhouette, chân dung cụm; đồ thị luật và PageRank.
-- `evaluate`: khóa lựa chọn rồi đánh giá test. Nếu cấu hình chốt không đổi, dùng bản đánh giá đã lưu. Nếu đã xem test rồi thay quyết định, phải lưu thí nghiệm và công khai giao thức mới; script không âm thầm ghi đè đánh giá.
+Pipeline lần lượt chạy: chuẩn bị dữ liệu → phân lớp → khai phá luật → phân cụm và đồ thị → đánh giá. Lần chạy đầu cần tính toán; thời gian phụ thuộc cấu hình máy. Chờ pipeline hoàn tất trước khi mở dashboard.
 
-Đặc trưng lịch sử train chỉ dùng thời điểm **nhỏ hơn** timestamp hiện tại; hàng cùng timestamp không nhìn thấy nhau. Validation/test dùng thống kê train đóng băng. Không gán nhãn âm cho cặp chưa đánh giá. Toàn bộ dữ liệu chỉ được dùng trong các biểu đồ EDA được gắn nhãn mô tả.
+### 3. Chạy ứng dụng
 
-## Demo thay tham số
+```powershell
+.\run_demo.cmd
+```
+
+Có thể dùng lệnh Streamlit ở phần trên. Khi chạy trực tiếp trong terminal, nhấn `Ctrl+C` để dừng máy chủ.
+
+## Cách thử demo
+
+1. Mở trang tổng quan và quan sát các KPI.
+2. Lọc nhóm tuổi **18–24** và thể loại **Comedy** để xem phạm vi dữ liệu thay đổi.
+3. Chọn **Theo người dùng**, chọn một người dùng và thay số phim gợi ý.
+4. Mở **Vì sao có gợi ý này?** để xem luật và các độ đo.
+5. Chuyển sang **Chọn phim yêu thích**, chọn các phim đầu vào và xem danh sách gợi ý mới.
+6. Xem heatmap, mạng phim và tab **Kết quả kiểm chứng**.
+
+Bộ lọc nhóm xác định phạm vi thống kê; danh sách gợi ý dành cho người dùng hoặc tập phim đang chọn. KPI số luật ghi rõ phạm vi toàn mô hình.
+
+Kịch bản 5 phút và các ảnh thao tác: **[demo/README.md](demo/README.md)**.
+
+## Công nghệ và phương pháp
+
+| Thành phần | Công nghệ / phương pháp |
+|---|---|
+| Giao diện | Streamlit, Plotly |
+| Xử lý dữ liệu | pandas, NumPy, SciPy, PyArrow |
+| Luật kết hợp | Apriori triển khai trong source, đối chiếu với mlxtend |
+| Phân lớp | Bernoulli Naïve Bayes triển khai trong source; Logistic Regression và baseline bằng scikit-learn |
+| Phân cụm | K-means, phân cụm phân cấp Ward |
+| Giảm chiều | Truncated SVD trên ma trận thưa |
+| Đồ thị | NetworkX, PageRank |
+| Kiểm tra | pytest, Streamlit AppTest |
+
+Điểm từ **4 sao** được xem là thích; các cặp chưa đánh giá giữ trạng thái chưa biết. Dữ liệu được chia theo thời gian, giữ nguyên nhóm có cùng timestamp. Đặc trưng lịch sử train chỉ dùng đánh giá trước thời điểm của hàng hiện tại; validation/test dùng thống kê train đóng băng.
+
+## Kết quả thực nghiệm hiện có
+
+| Nội dung | Kết quả |
+|---|---|
+| MovieLens 1M | 1.000.209 đánh giá, 6.040 người dùng, 3.883 phim trong danh mục |
+| Train / validation / test | 700.148 / 150.029 / 150.032 đánh giá |
+| Bộ luật được chọn | 4.012 luật; support ≥ 0,08; confidence ≥ 0,60; lift ≥ 1,05 |
+| Logistic Regression — test | ROC-AUC 0,7306; F1 0,7478 |
+| Phân cụm được chọn | K-means, 2 cụm; silhouette 0,1550 |
+| Mạng phim | 109 nút, 363 cạnh có hướng |
+| Recall@10 — gợi ý bằng luật | 0,05143 |
+| Recall@10 — gợi ý phim phổ biến | 0,05187 |
+
+Gợi ý bằng luật **chưa vượt phương pháp phổ biến về Recall@10** trong lần đánh giá này. Các độ đo offline chỉ dựa trên đánh giá đã quan sát; đây không phải bằng chứng về tác động đến người xem thực tế.
+
+Chi tiết: [kết quả phân lớp](reports/tables/classification_test.csv), [kết quả gợi ý](reports/tables/recommendation_test.csv), [đánh giá tổng hợp](reports/final_evaluation.json).
+
+## Chạy từng bước và thử tham số
+
+Chạy các bước theo thứ tự khi chưa có dữ liệu đầu ra:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_pipeline.py --stage prepare
+.\.venv\Scripts\python.exe scripts\run_pipeline.py --stage classify
+.\.venv\Scripts\python.exe scripts\run_pipeline.py --stage rules
+.\.venv\Scripts\python.exe scripts\run_pipeline.py --stage cluster
+.\.venv\Scripts\python.exe scripts\run_pipeline.py --stage evaluate
+```
+
+Sau khi đã chạy pipeline, có thể thử tham số phục vụ demo:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\run_pipeline.py --stage rules --support 0.1
 .\.venv\Scripts\python.exe scripts\run_pipeline.py --stage cluster --clusters 3
 ```
 
-Đầu ra demo được ghi riêng với tiền tố `demo_`; không thay bộ chọn chính hoặc test. Xem `demo/README.md` cho kịch bản 5 phút và câu hỏi vấn đáp.
+Hai lệnh thử ghi đầu ra riêng với tiền tố `demo_`; dashboard tiếp tục dùng bộ kết quả đã chốt. Các lệnh này không thay mô hình chính hoặc ghi đè kết quả test. Cấu hình chính nằm trong [`config.yaml`](config.yaml).
 
-## Tạo tài liệu và ảnh demo
-
-Node.js 20+ và Microsoft Edge. DOCX/PPTX được tạo bằng PaperJSX từ JSON; PDF dùng Edge từ cùng nội dung HTML để hỗ trợ tiếng Việt. Không cần license PaperJSX Pro. PowerPoint chỉ cần cho bước xuất ảnh xem trước slide tùy chọn.
+## Kiểm tra
 
 ```powershell
-npm.cmd ci --ignore-scripts
-# Khởi động dashboard trước khi chụp.
-npm.cmd run screenshots
-.\.venv\Scripts\python.exe scripts\build_publication.py
-npm.cmd run documents
-node scripts\export_report_pdf.mjs
-.\.venv\Scripts\python.exe scripts\finalize_docx.py
-.\.venv\Scripts\python.exe scripts\inspect_publication.py
-.\.venv\Scripts\python.exe scripts\package_submission.py
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Trên máy không có Edge, cần cài một Chromium được Playwright hỗ trợ và điều chỉnh `channel` trong hai script trình duyệt. Không bỏ qua kiểm tra TLS. DOCX có mục lục/danh mục dạng field và kết quả cache; số trang cache theo PDF chuẩn. Word có thể phân trang khác do phiên bản và thiết lập máy in; cần kiểm tra khi chỉnh bản Word.
+Bộ kiểm tra bao gồm hợp đồng dữ liệu, rò rỉ lịch sử, thuật toán Apriori và Naïve Bayes so với thư viện, điều kiện gợi ý và thao tác dashboard. Kiểm tra giao diện cần bộ dữ liệu/mô hình được tạo ở bước pipeline.
 
-`project_info.json` giữ tên lớp, nhóm, thành viên và ngày thi. Khi chưa điền, gói bàn giao mang tên `PT10_DRAFT_review_bundle.zip`; script không tạo tên/MSSV/chữ ký giả.
+## Cấu trúc dự án
 
-## Tệp chính
+```text
+tqhdl/
+├── app/dashboard.py          # Giao diện Streamlit
+├── src/
+│   ├── data/                 # Tải, kiểm tra, tích hợp và chia dữ liệu
+│   ├── features/             # Đặc trưng lịch sử
+│   ├── association/          # Apriori, luật và các độ đo
+│   ├── classification/       # Naïve Bayes, huấn luyện và so sánh
+│   ├── clustering/           # Phân cụm, chân dung và đồ thị phim
+│   ├── recommendation/       # Xếp hạng gợi ý và fallback
+│   └── evaluation/           # Đánh giá cuối
+├── scripts/                  # Các lệnh chạy pipeline và tiện ích
+├── tests/                    # Kiểm tra thuật toán, dữ liệu và giao diện
+├── data/raw/                 # Dữ liệu gốc tải về, không lưu trên Git
+├── data/processed/           # Dữ liệu đã xử lý, không lưu trên Git
+├── artifacts/                # Mô hình và bộ luật, không lưu trên Git
+├── notebooks/                # Khám phá dữ liệu và thực nghiệm
+├── demo/                     # Ảnh giao diện và kịch bản demo
+├── reports/tables/           # Bảng kết quả thực nghiệm
+├── reports/figures/          # Biểu đồ đã xuất
+├── config.yaml               # Cấu hình dữ liệu và thuật toán
+├── requirements.txt          # Phiên bản thư viện Python
+└── run_demo.cmd              # Mở nhanh trên Windows
+```
 
-| Đường dẫn | Nội dung |
+Dashboard và pipeline chính chỉ cần Python. Các script tạo tài liệu/chụp ảnh bằng Node.js trong repo là tiện ích tùy chọn, không cần để mở demo.
+
+## Xử lý lỗi thường gặp
+
+| Hiện tượng | Cách xử lý |
 |---|---|
-| `data/raw/` | Tệp gốc và manifest; không đưa vào Git, trừ hướng dẫn tải |
-| `data/processed/` | Bảng tích hợp, chia tập, chuẩn hóa, ma trận thưa |
-| `artifacts/` | Mô hình, bộ luật, cụm, mạng, lịch sử train và khóa đánh giá; không đưa vào Git |
-| `reports/report.pdf`, `report.docx`, `slides.pptx` | Bộ tài liệu tham khảo |
-| `reports/project_report.spec.json`, `slides.spec.json` | Nội dung JSON nguồn |
-| `reports/tables/`, `reports/figures/` | Bảng số liệu và biểu đồ có thể kiểm tra |
-| `notebooks/01_data_understanding.ipynb` | Khám phá dữ liệu |
-| `notebooks/02_pipeline_demo.ipynb` | Kiểm tra kết quả và demo thực nghiệm |
-| `demo/` | Ảnh thật, kịch bản và metadata trình duyệt |
-| `deliverables/` | ZIP xem xét cục bộ; không đưa vào Git |
+| Thiếu `.venv` hoặc lỗi `ModuleNotFoundError` | Tạo môi trường và cài `requirements.txt`; dùng đúng Python trong `.venv` |
+| Dashboard báo chưa có bộ kết quả | Chạy `scripts/download_data.py`, sau đó `scripts/run_pipeline.py` đến khi hoàn tất |
+| Cổng 8501 đang được sử dụng | Dùng `run_demo.cmd` để mở phiên hiện có; hoặc chạy Streamlit với `--server.port=8502` |
+| Tải dữ liệu lỗi kết nối/chứng chỉ | Kiểm tra mạng và chứng chỉ hệ thống rồi chạy lại; giữ kiểm tra TLS và SHA-256 |
 
-## Nguồn, giấy phép và tác giả
+## Nguồn dữ liệu và ghi nhận
 
-MovieLens 1M: https://grouplens.org/datasets/movielens/1m/. Trích dẫn Harper & Konstan (2015), https://doi.org/10.1145/2827872. Đọc README gốc; không mặc định dữ liệu là CC0/MIT và không phân phối lại dữ liệu gốc khi chưa có phép. Script dùng SHA-256 đã chốt từ danh mục TensorFlow Datasets; nếu cần dùng bản sao GitHub cố định theo commit, manifest ghi rõ URL thực tế.
-
-Mục 3.5 của hướng dẫn học phần không cho AI sinh toàn bộ phần tự lập trình hoặc diễn giải. Dự án này là bản tham khảo có hỗ trợ AI; việc thuật toán không gọi thư viện ở phần lõi không chứng minh sinh viên tự viết. Nhóm cần tự thực hiện/kiểm chứng, hoàn thiện diễn giải và xác nhận cách sử dụng với giảng viên trước khi nộp. Không gán tác giả hoặc đóng góp giả.
+- Nguồn: [MovieLens 1M — GroupLens](https://grouplens.org/datasets/movielens/1m/). Điều kiện sử dụng nằm trong `data/raw/ml-1m/README` sau khi tải.
+- Tài liệu dữ liệu: F. Maxwell Harper và Joseph A. Konstan (2015), [The MovieLens Datasets: History and Context](https://doi.org/10.1145/2827872).
+- Dự án có hỗ trợ AI trong quá trình triển khai. Chi tiết tại [AI_USAGE.md](reports/AI_USAGE.md); việc thuật toán được triển khai trong source không đồng nghĩa xác nhận sinh viên tự viết toàn bộ.
