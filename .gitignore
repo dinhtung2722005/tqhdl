@@ -1,0 +1,23 @@
+.venv/
+.tools/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+reports/*.pdf
+reports/*.docx
+reports/*.pptx
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key

@@ -1,0 +1,30 @@
+project:
+  name: tqhdl-pt10
+  random_state: 42
+  stage: exploration
+dataset:
+  name: MovieLens 1M
+  source_page: https://grouplens.org/datasets/movielens/1m/
+  archive_url: https://files.grouplens.org/datasets/movielens/ml-1m.zip
+  checksum_url: https://files.grouplens.org/datasets/movielens/ml-1m.zip.md5
+  archive_sha256: a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20
+  archive_sha256_source: https://raw.githubusercontent.com/tensorflow/datasets/master/tensorflow_datasets/url_checksums/movielens.txt
+  archive_mirrors:
+    - https://raw.githubusercontent.com/chuqidecha/movie_recommender/0d1a045cf229734de2803a0409774d82877c5053/data/ml-1m.zip
+  readme_url: https://files.grouplens.org/datasets/movielens/ml-1m-README.txt
+  raw_dir: data/raw
+  encoding: latin-1
+  expected_rows:
+    ratings: 1000209
+    users: 6040
+    movies: 3883
+analysis:
+  scope: full_dataset_descriptive_only
+  liked_threshold: 4
+  top_n: 15
+  plot_dpi: 160
+  figures_dir: reports/figures
+  tables_dir: reports/tables
+  report_dir: reports
+# Chưa chia tập, fit đặc trưng, khai phá luật hoặc huấn luyện mô hình ở bước 2–3.
+# Không dùng các thống kê toàn bộ dưới đây làm đặc trưng dự đoán trong các bước sau.

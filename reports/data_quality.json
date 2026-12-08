@@ -1,0 +1,217 @@
+{
+  "scope": "full_dataset_descriptive_only",
+  "tables": {
+    "ratings": {
+      "rows": 1000209,
+      "columns": 4,
+      "expected_rows": 1000209,
+      "row_count_matches": true,
+      "duplicate_full_rows": 0
+    },
+    "users": {
+      "rows": 6040,
+      "columns": 5,
+      "expected_rows": 6040,
+      "row_count_matches": true,
+      "duplicate_full_rows": 0
+    },
+    "movies": {
+      "rows": 3883,
+      "columns": 3,
+      "expected_rows": 3883,
+      "row_count_matches": true,
+      "duplicate_full_rows": 0
+    }
+  },
+  "checks": [
+    {
+      "check": "ratings.missing_cells",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "ratings.malformed_numeric",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "ratings.duplicate_full_rows",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "ratings.unexpected_row_count",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "users.missing_cells",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "users.malformed_numeric",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "users.duplicate_full_rows",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "users.unexpected_row_count",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "movies.missing_cells",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "movies.malformed_numeric",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "movies.duplicate_full_rows",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "movies.unexpected_row_count",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "users.duplicate_primary_key",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "movies.duplicate_primary_key",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "ratings.duplicate_user_movie_pair",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "ratings.orphan_user",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "ratings.orphan_movie",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "ratings.outside_1_to_5",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "ratings.invalid_timestamp",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "users.invalid_age_code",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "users.invalid_gender_code",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "users.invalid_occupation_code",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "users.non_positive_id",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "movies.non_positive_id",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "users.non_us_zip_pattern",
+      "count": 15,
+      "severity": "warning",
+      "note": "Chỉ kiểm tra mẫu ZIP Mỹ; không đủ cơ sở kết luận sai hoặc xóa dữ liệu."
+    },
+    {
+      "check": "movies.unknown_genre",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "movies.title_without_year",
+      "count": 0,
+      "severity": "warning",
+      "note": ""
+    },
+    {
+      "check": "movies.empty_title",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "movies.repeated_genre",
+      "count": 0,
+      "severity": "error",
+      "note": ""
+    },
+    {
+      "check": "users.fewer_than_20_ratings",
+      "count": 0,
+      "severity": "warning",
+      "note": "README mô tả mỗi người dùng có ít nhất 20 đánh giá trong bộ gốc."
+    }
+  ],
+  "join_rows": 1000209,
+  "join_preserves_rating_rows": true,
+  "blocking_issue_count": 0,
+  "warning_check_count": 1,
+  "no_rows_removed_or_imputed": true,
+  "source_integrity": {
+    "verified_against_manifest": true,
+    "mismatched_files": []
+  }
+}

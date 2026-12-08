@@ -1,0 +1,33 @@
+{
+  "scope": "full_dataset_descriptive_only",
+  "figures": [
+    {
+      "filename": "01_rating_distribution.png",
+      "caption": "Tỷ lệ tính trên các đánh giá quan sát được; không phải toàn bộ cặp người dùng–phim."
+    },
+    {
+      "filename": "02_user_activity.png",
+      "caption": "Mỗi người dùng có từ 20 đến 2,314 đánh giá trong bộ gốc."
+    },
+    {
+      "filename": "03_movie_activity.png",
+      "caption": "Mẫu số là toàn bộ phim trong movies.dat; phim chưa được đánh giá được giữ với số lượt bằng 0."
+    },
+    {
+      "filename": "04_top_rated_movies.png",
+      "caption": "Xếp hạng theo số lượt đánh giá, không phải theo chất lượng hay điểm trung bình."
+    },
+    {
+      "filename": "05_genre_age_heatmap.png",
+      "caption": "Mỗi ô tính trên đánh giá của thể loại và nhóm tuổi tương ứng; số mẫu nằm trong genre_age_statistics.csv. Một phim có thể thuộc nhiều thể loại."
+    },
+    {
+      "filename": "06_genre_catalog.png",
+      "caption": "Đếm trên danh mục phim; một phim có thể được tính ở nhiều thể loại nên tổng các cột không bằng tổng phim."
+    },
+    {
+      "filename": "07_ratings_by_month.png",
+      "caption": "Đây là thời điểm gửi đánh giá, không khẳng định thời điểm xem phim; biểu đồ chỉ mô tả, chưa dự báo chuỗi thời gian."
+    }
+  ]
+}

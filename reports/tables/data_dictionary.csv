@@ -1,0 +1,13 @@
+﻿table,column,storage,measurement_scale,meaning
+ratings,user_id,integer,Định danh,Khóa tham chiếu users; không tính trung bình mã
+ratings,movie_id,integer,Định danh,Khóa tham chiếu movies; mã không liên tục
+ratings,rating,integer 1–5,Thứ bậc,"Điểm sao; trung bình chỉ là tóm tắt quy ước, kèm phân bố/trung vị"
+ratings,timestamp,integer,Khoảng,Giây Unix; chuyển UTC khi phân tích; không dùng làm tuổi dữ liệu
+users,user_id,integer,Định danh,Khóa chính bảng người dùng
+users,gender,string,Định danh,M/F theo mã nguồn
+users,age,integer code,Thứ bậc,Nhóm tuổi 1/18/25/35/45/50/56; không phải tuổi chính xác
+users,occupation,integer code 0–20,Định danh,"Mã nghề; 0 là other/not specified, không tự coi là thiếu"
+users,zip_code,string,Định danh,Giữ số 0 đầu; không tính trung bình hoặc ép thành số
+movies,movie_id,integer,Định danh,Khóa chính bảng phim
+movies,title,string,Định danh,Tên kèm năm; dữ liệu nhập thủ công có thể không nhất quán
+movies,genres,pipe-separated string,Định danh đa nhãn,Một phim thuộc nhiều thể loại; không nhân bản bảng đánh giá gốc

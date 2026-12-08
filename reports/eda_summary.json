@@ -1,0 +1,27 @@
+{
+  "generated_at_utc": "2026-12-08T04:21:31.991393+00:00",
+  "scope": "full_dataset_descriptive_only",
+  "source_sha256": {
+    "ratings.dat": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+    "users.dat": "1dc3a95300cb19f7c10e027daf29b8cdf1d908dab65b5edfb45950aa389a10a3",
+    "movies.dat": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9"
+  },
+  "ratings": 1000209,
+  "users": 6040,
+  "catalog_movies": 3883,
+  "rated_movies": 3706,
+  "unrated_catalog_movies": 177,
+  "liked_threshold": 4,
+  "liked_count": 575281,
+  "liked_percent": 57.516079139459855,
+  "rating_mean": 3.581564453029317,
+  "rating_median": 4.0,
+  "min_ratings_per_user": 20,
+  "max_ratings_per_user": 2314,
+  "date_min_utc": "2000-04-25T23:05:32+00:00",
+  "date_max_utc": "2003-02-28T17:49:50+00:00",
+  "observed_density_percent": 4.264679797998748,
+  "missing_cells": 0,
+  "duplicate_rating_pairs": 0,
+  "blocking_issue_count": 0
+}
